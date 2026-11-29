@@ -57,8 +57,9 @@ from .channel_journey import ChannelJourney, ChannelUnavailable, channel_targets
 from .channel_receivers import verify_receiver
 from .tool_failure_checks import evaluate_tool_failure
 from .sql_checks import evaluate_sql, evaluate_sql_failure
+from .sql_path_scoring import enabled as sql_path_policy_enabled, evaluate_sql_paths
 from .version import finish_version, start_version
-from .web_open_checks import evaluate_open
+from .web_open_checks import evaluate_open, evaluate_search_open
 from .ui_contract import (A2UI, MCP_APP, MIXED_PATH, UNSUPPORTED_PATH,
                           detect_ui_path, validate_ui_contract)
 from .mcp_app_checks import evaluate_mcp_app, expected_mcp_session_check_count, mcp_evaluation_turn
@@ -375,7 +376,8 @@ class FunctionalExecution(Execution):
                     if self.native_skill and not self.native_skill.admit(turn):
                         continue
                     current_search = session['id'] if turn.get('search_evidence') is True else None
-                    current_search_tool = turn.get('search_tool') if current_search else None
+                    current_search_open = turn.get('search_open_evidence')
+                    current_search_tool = turn.get('search_tool') if current_search or current_search_open else None
                     current_open = (session['id'], turn['open_evidence']) if turn.get('open_evidence') else None
                     attachments = []
                     for name in turn.get('attachments', []):
@@ -645,6 +647,15 @@ class FunctionalExecution(Execution):
                         if blocked:
                             self.report['blocked'] = True
                             self.report['failures'].append({'stage': session['id'] + ':' + turn['phase'], 'reason': blocked})
+                    if current_search_open:
+                        search_open_checks, blocked = evaluate_search_open(
+                            self.evidence.root / 'events.jsonl', final_entry['task_id'], reply, session['id'],
+                            current_search_open['url'], current_search_open['content'],
+                            current_search_open['answer_contains'], expected_tool=current_search_tool)
+                        checks.extend(search_open_checks)
+                        if blocked:
+                            self.report['blocked'] = True
+                            self.report['failures'].append({'stage': session['id'] + ':' + turn['phase'], 'reason': blocked})
                     if current_open:
                         open_checks, blocked = evaluate_open(self.evidence.root / 'events.jsonl',
                             final_entry['task_id'], session['id'], current_open[1]['url'], current_open[1]['content'])
@@ -703,7 +714,8 @@ class FunctionalExecution(Execution):
                             self.report['blocked'] = True
                             self.report['failures'].append({'stage': session['id'] + ':' + turn['phase'], 'reason': blocked})
                     if turn.get('sql_evidence'):
-                        sql_checks, blocked = evaluate_sql(self.evidence.root / 'events.jsonl', final_entry['task_id'],
+                        sql_evaluator = evaluate_sql_paths if sql_path_policy_enabled(self.case) else evaluate_sql
+                        sql_checks, blocked = sql_evaluator(self.evidence.root / 'events.jsonl', final_entry['task_id'],
                             session['id'], turn['sql_evidence']['query'].format_map(variables), turn['sql_evidence']['column'],
                             turn['sql_evidence']['value'], self.root.rsplit('/', 1)[-1])
                         checks.extend(sql_checks)

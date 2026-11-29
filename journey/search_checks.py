@@ -53,6 +53,13 @@ def evaluate_search(path, task_id, reply, session_id, *, expected_tool=None):
     for call_id, payload in results:
         if call_id not in calls:
             continue
+        official_sources = payload.get('citation_sources')
+        if isinstance(official_sources, list):
+            for item in official_sources:
+                if isinstance(item, dict):
+                    value = url_identity(item.get('url'))
+                    if value:
+                        urls.add(value)
         provider = {'moi_bocha_web_search': 'bocha', 'moi_tavily_web_search': 'tavily',
                     'moi_brave_web_search': 'brave'}.get(payload.get('tool_id'))
         if (provider and payload.get('success') is False and isinstance(payload.get('output'), str) and
