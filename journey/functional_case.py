@@ -37,6 +37,7 @@ from .resume_checks import check_resubscribe
 from .sandbox_checks import evaluate_file_state, evaluate_python_hash, evaluate_python_recovery
 from .search_checks import evaluate_search
 from .skill_checks import check_skill_call
+from .skill_file_checks import check_skill_file_read
 from .skill_journey import SkillJourney
 from .native_skill_journey import NativeSkillJourney
 from .native_skill_builder import NativeSkillBuilderJourney
@@ -267,7 +268,7 @@ class FunctionalExecution(Execution):
                 builder_input.prepare()
             if self.case.get('package_journey') is not None:
                 self.report['stage'] = 'package_journey'
-                package_type = (EmbeddedSkillJourney if self.case['package_journey'].get('mode') == 'embedded_skill'
+                package_type = (EmbeddedSkillJourney if self.case['package_journey'].get('mode') in EmbeddedSkillJourney.modes
                                 else AgentPackageJourney)
                 package_journey = package_type(self, self.case['package_journey'], checks)
                 variables.update(package_journey.prepare())
@@ -639,6 +640,14 @@ class FunctionalExecution(Execution):
                             raise Failure('invalid_skill_evidence')
                         for skill_id in skill_ids:
                             self.check_skill(skill_id.format_map(variables), final_entry['task_id'], session['id'], turn['phase'], checks)
+                    if turn.get('skill_file_evidence'):
+                        config = {key: value.format_map(variables) for key, value in turn['skill_file_evidence'].items()}
+                        check, blocked = check_skill_file_read(self.evidence.root / 'events.jsonl',
+                            final_entry['task_id'], session['id'], config)
+                        checks.append(check)
+                        if blocked:
+                            self.report['blocked'] = True
+                            self.report['failures'].append({'stage': session['id'] + ':' + turn['phase'], 'reason': blocked})
                     if current_search:
                         search_checks, blocked = evaluate_search(self.evidence.root / 'events.jsonl',
                                                                   final_entry['task_id'], reply, session['id'],
