@@ -7,11 +7,13 @@ from journey.search_checks import evaluate_search, url_identity
 
 
 class SearchChecksTests(unittest.TestCase):
-    def evaluate(self, output, reply, *, call_id='call1', result_id='call1', success=True):
+    def evaluate(self, output, reply, *, call_id='call1', result_id='call1', success=True, citation_sources=None):
+        payload = {'tool_id': 'moi_web_search', 'call_id': result_id, 'success': success, 'output': output}
+        if citation_sources is not None:
+            payload['citation_sources'] = citation_sources
         events = [
             {'task_id': 'task', 'kind': 'tool_call', 'payload': {'tool_id': 'moi_web_search', 'call_id': call_id}},
-            {'task_id': 'task', 'kind': 'tool_result', 'payload': {
-                'tool_id': 'moi_web_search', 'call_id': result_id, 'success': success, 'output': output}},
+            {'task_id': 'task', 'kind': 'tool_result', 'payload': payload},
         ]
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'events.jsonl'
@@ -36,6 +38,23 @@ class SearchChecksTests(unittest.TestCase):
         checks, blocked = self.evaluate({'type': 'summary', 'truncated': True}, '无法验证')
         self.assertEqual(blocked, 'search_result_truncated')
         self.assertFalse(checks[2]['passed'])
+
+    def test_durable_citation_sources_can_resolve_a_truncated_summary(self):
+        output = {'type': 'astra.external_tool_result_summary.v1', 'truncated': True,
+                  'preview': 'long content without a URL'}
+        sources = [{'title': 'Example Domains', 'url': 'https://www.iana.org/help/example-domains',
+                    'source': 'iana.org', 'published_at': None}]
+        checks, blocked = self.evaluate(output, '来源：https://www.iana.org/help/example-domains',
+                                        citation_sources=sources)
+        self.assertTrue(all(check['passed'] for check in checks))
+        self.assertIsNone(blocked)
+        checks, blocked = self.evaluate(output, '来源：https://example.com/not-returned',
+                                        citation_sources=sources)
+        self.assertTrue(checks[1]['passed'])
+        self.assertFalse(checks[2]['passed'])
+        self.assertIsNone(blocked)
+        checks, blocked = self.evaluate(output, '无法验证', citation_sources=[{'url': 'javascript:alert(1)'}])
+        self.assertEqual(blocked, 'search_result_truncated')
 
     def test_citation_can_use_the_observed_final_url_of_an_opened_search_result(self):
         events = [

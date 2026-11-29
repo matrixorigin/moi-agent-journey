@@ -4,6 +4,7 @@
   "workspace": "journey-2",
   "title": "工作区 SQL 查询并读取结果",
   "executor": "api",
+  "sql_path_scoring": "sql-path-score-v1",
   "source": {
     "benchmark": "MOI product journey"
   },

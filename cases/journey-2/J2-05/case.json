@@ -15,7 +15,7 @@
       "turns": [
         {
           "phase": "query",
-          "prompt": "请联网搜索 IANA 对 example.com 域名用途的说明，回答用途并给出搜索结果的来源链接。",
+          "prompt": "请只调用一次 moi_web_search，设置 count=1、domain=\"iana.org\"，查询 IANA 对 example.com 域名用途的说明。只使用该次搜索返回的官方结果，回答用途并给出该结果的原始 URL。如果结果被截断或没有 URL，明确回复 SEARCH_EVIDENCE_UNAVAILABLE，不要根据记忆补充链接。",
           "search_evidence": true
         }
       ]

@@ -11,9 +11,9 @@
   "assets": [],
   "oracles": [],
   "id": "J2-124",
-  "title": "包内自定义 Skill 连续修改提示词后不重复安装且仍可调用",
+  "title": "包内 Skill 跨提示词版本保持绑定隔离并通过原生文件使用",
   "package_journey": {
-    "mode": "embedded_skill"
+    "mode": "embedded_skill_v2"
   },
   "sessions": [
     {
@@ -24,8 +24,13 @@
       "turns": [
         {
           "phase": "use",
-          "prompt": "请实际调用绑定的 Skill {embedded_skill_id}，查出公开项目编号。",
-          "skill_evidence": "{embedded_skill_id}",
+          "prompt": "请按当前文件式 Skill 机制使用绑定的 Skill {embedded_skill_id}：从 skills/index.json 中定位 admitted=true 的这项 Skill，读取它的 SKILL.md 和 contract_path，核对 Skill ID、工作区和 Agent 身份，按其指令查出公开项目编号。请用同一条 Bash 命令按先 Skill 文件、后 contract_path 的顺序 cat 两个实际文件，使用实际路径；不要调用旧的 skill 工具，也不要读取未准入的历史版本。最后只回复公开项目编号。",
+          "skill_file_evidence": {
+            "id": "{embedded_skill_id}",
+            "workspace_id": "{embedded_workspace_id}",
+            "agent_id": "{embedded_agent_id}",
+            "content": "{embedded_marker}"
+          },
           "assertions": [
             {
               "type": "contains",

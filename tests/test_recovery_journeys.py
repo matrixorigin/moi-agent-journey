@@ -1,6 +1,7 @@
 import tempfile
 import time
 import unittest
+import copy
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
@@ -9,7 +10,7 @@ from journey.artifact_knowledge import ArtifactKnowledgeFixture
 from journey.builder_flow import ProductCaseFailure
 from journey.builder_recovery import BuilderRecoveryJourney
 from journey.client import Failure
-from journey.embedded_skill import EmbeddedSkillJourney
+from journey.embedded_skill import EmbeddedSkillJourney, versioned_skill_inventory
 from journey.evidence import Evidence
 from journey.knowledge_fixture import KnowledgeFixtureUnavailable
 from journey.task_failure import expected_model_failure
@@ -80,6 +81,60 @@ class CandidateConfirmationTests(unittest.TestCase):
         journey.request = Mock(return_value={'items': [item], 'total': 1})
         with self.assertRaisesRegex(Failure, 'embedded_skill_owner_mismatch'):
             journey.owned_skills()
+
+
+class VersionedSkillInventoryTests(unittest.TestCase):
+    def skill(self, version, suffix):
+        return {'id': 'skill-' + suffix, 'workspace_id': 'ws', 'status': 'active',
+                'instruction': {'body': 'public project code'}, 'description': 'lookup',
+                'category': 'analysis', 'routing_summary': {'summary': 'lookup'},
+                'requirements': {}, 'parameters_schema': {}, 'output_contract': {},
+                'source_ref': 'sha256:' + suffix,
+                'metadata': {'agent_id': 'agent', 'agent_version': version,
+                             'agent_package_custom_skill': True,
+                             'package_path': 'custom/skills/project',
+                             'package_skill_name': 'project'}}
+
+    def test_versions_accumulate_without_duplicate_ids_or_mutating_history(self):
+        initial = [self.skill('1.0.0', 'initial')]
+        revision1 = [self.skill('1.1.0', 'one'), *initial]
+        revision2 = [self.skill('1.2.0', 'two'), *revision1]
+        self.assertTrue(versioned_skill_inventory(revision1, initial, '1.1.0'))
+        self.assertTrue(versioned_skill_inventory(revision2, revision1, '1.2.0'))
+        self.assertTrue(versioned_skill_inventory(revision1, revision1, '1.1.0'))
+
+    def test_duplicate_mutation_foreign_and_extra_versions_fail(self):
+        initial = [self.skill('1.0.0', 'initial')]
+        valid = [self.skill('1.1.0', 'one'), *initial]
+        scenarios = []
+        for defect in ('duplicate_version', 'duplicate_id', 'missing_history', 'mutated_history',
+                       'foreign_workspace', 'foreign_agent', 'extra_version', 'wrong_version',
+                       'changed_definition', 'archived_new_version'):
+            changed = copy.deepcopy(valid)
+            if defect == 'duplicate_version':
+                changed.append(self.skill('1.1.0', 'duplicate'))
+            elif defect == 'duplicate_id':
+                changed.append(copy.deepcopy(changed[0]))
+            elif defect == 'missing_history':
+                changed = changed[:1]
+            elif defect == 'mutated_history':
+                changed[1]['source_ref'] = 'sha256:mutated'
+            elif defect == 'foreign_workspace':
+                changed[0]['workspace_id'] = 'other'
+            elif defect == 'foreign_agent':
+                changed[0]['metadata']['agent_id'] = 'other'
+            elif defect == 'extra_version':
+                changed.append(self.skill('1.2.0', 'extra'))
+            elif defect == 'wrong_version':
+                changed[0]['metadata']['agent_version'] = '1.2.0'
+            elif defect == 'changed_definition':
+                changed[0]['instruction']['body'] = 'other'
+            else:
+                changed[0]['status'] = 'archived'
+            scenarios.append((defect, changed))
+        for defect, changed in scenarios:
+            with self.subTest(defect=defect):
+                self.assertFalse(versioned_skill_inventory(changed, initial, '1.1.0'))
 
 
 class ArtifactClient(FixtureClient):

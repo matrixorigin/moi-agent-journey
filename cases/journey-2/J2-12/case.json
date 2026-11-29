@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "J2-12",
   "workspace": "journey-2",
-  "title": "创建绑定联网工具的智能体并实际搜索",
+  "title": "创建绑定联网工具的智能体并搜索、打开和引用来源",
   "executor": "api",
   "source": {
     "benchmark": "MOI product journey"
@@ -37,12 +37,19 @@
       "id": "search_agent",
       "agent_from": "builder",
       "delivery_kind": "answer",
-      "expected_checks": 4,
+      "expected_checks": 6,
       "turns": [
         {
           "phase": "search",
-          "prompt": "请联网搜索 IANA 对 example.com 域名用途的说明，回答用途并给出搜索结果的来源链接。",
-          "search_evidence": true,
+          "prompt": "请先联网搜索 IANA 对 example.com 域名用途的说明，再使用网页打开工具实际打开搜索结果中的 IANA 官方 Example Domains 页面，并以该页面的内容为准，用中文说明它是否用于文档示例。回答中必须给出你实际打开页面的来源链接，不要只引用搜索摘要或凭记忆回答。",
+          "search_open_evidence": {
+            "url": "https://www.iana.org/help/example-domains",
+            "content": "maintained for documentation purposes",
+            "answer_contains": [
+              "文档",
+              "示例"
+            ]
+          },
           "search_tool": "moi_web_search"
         }
       ]
