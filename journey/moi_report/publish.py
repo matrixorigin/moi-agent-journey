@@ -3,6 +3,7 @@ import hashlib
 import json
 import re
 import time
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from .config import specs
@@ -25,6 +26,32 @@ def quoted(identifier):
     if not isinstance(identifier, str) or not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,62}', identifier):
         raise ValueError('invalid_dashboard_identifier')
     return '`' + identifier + '`'
+
+
+def rows_match(fields, expected, actual):
+    """Compare SQL text readback without losing numeric or NULL semantics."""
+    numeric_fields = set()
+    for index, field in enumerate(fields):
+        values = [row[field] for row in expected if row[field] is not None]
+        if values and all(type(value) in (int, float) for value in values):
+            numeric_fields.add(index)
+
+    def cell(value, index):
+        if value is None:
+            return None
+        if index in numeric_fields:
+            try:
+                return format(Decimal(str(value)).normalize(), 'f')
+            except (InvalidOperation, ValueError):
+                return str(value)
+        return str(value)
+
+    def normalize(rows):
+        return sorted(json.dumps([cell(value, index) for index, value in enumerate(row)],
+                                 ensure_ascii=False) for row in rows)
+
+    expected_values = [[row[field] for field in fields] for row in expected]
+    return normalize(actual) == normalize(expected_values)
 
 
 class Publication:
@@ -143,8 +170,7 @@ class Publication:
             if len(row) != len(fields) * 2:
                 raise ValueError('null_aware_readback_shape_mismatch:' + name)
             actual.append([None if str(row[i + len(fields)]) == '1' else str(row[i]) for i in range(len(fields))])
-        normalize = lambda values: sorted(json.dumps([None if v is None else str(v) for v in row], ensure_ascii=False) for row in values)
-        if normalize(actual) != normalize([[row[f] for f in fields] for row in rows]):
+        if not rows_match(fields, rows, actual):
             raise ValueError('materialized_rows_mismatch:' + name)
         record['verified'] = True
         self.save('verified:' + name)

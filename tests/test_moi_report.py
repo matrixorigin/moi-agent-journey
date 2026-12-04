@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from journey.moi_report.__main__ import main
-from journey.moi_report.publish import Publication, literal, quoted
+from journey.moi_report.publish import Publication, literal, quoted, rows_match
 from journey.moi_report.tables import from_comparison, validate_payload
 from test_j2_score_runs import write_run
 from journey.j2_scoring.compare import build_comparison
@@ -180,6 +180,14 @@ class MoiReportTests(unittest.TestCase):
         for value in (True, {'x': 1}, ['x']):
             with self.assertRaises(ValueError):
                 literal(value)
+
+    def test_sql_numeric_formatting_does_not_relax_text_or_null_checks(self):
+        fields = ['seconds', 'identity', 'optional']
+        expected = [{'seconds': 6787.846, 'identity': '001', 'optional': None}]
+        self.assertTrue(rows_match(fields, expected, [['6787.846000', '001', None]]))
+        self.assertFalse(rows_match(fields, expected, [['6787.847', '001', None]]))
+        self.assertFalse(rows_match(fields, expected, [['6787.846', '1', None]]))
+        self.assertFalse(rows_match(fields, expected, [['6787.846', '001', '']]))
 
     def test_projection_retains_case_scores_coverage_and_source_hashes(self):
         root = Path(self.temp.name)
