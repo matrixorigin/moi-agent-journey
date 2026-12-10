@@ -2,6 +2,16 @@
 
 在真实 QA 部署上测试 MOI 智能体的任务完成质量、效率和稳定性。
 
+## Journey-2 回归工具（`j2` 分支）
+
+J2 用预先定义的场景和检查点验证 MOI 智能体功能。本分支提供固定 Workflow 的只读预检、执行记录、按原 execution ID 回读和验收证据修复。**脚本在本地调度，Case 在生产 MOI 执行。** 本首版不包含全量调度器，也不将生产回归设为默认命令。
+
+[项目交接和安全操作说明](docs/j2-handoff.md)。在仓库根目录可直接运行离线示例，不需要登录、生产凭据或网络：
+
+```bash
+python3 -m unittest discover -s tests -p 'test_j2*py' -q
+```
+
 ## 执行方式
 
 `Agent journeys` 通过 GitHub Actions 手动运行，默认测试 QA。PR 执行 `Offline tests`，验证执行框架、浏览器场景与验收器。QA 使用 GitHub `qa` environment 的 `MOI_BASE_URL` 和 `MOI_PAT` secrets。浏览器 case 还使用 `MOI_UI_BASE_URL`、`MOI_UI_AUTH_ORIGIN`、`MOI_UI_ACCOUNT` 和 `MOI_UI_PASSWORD`。
