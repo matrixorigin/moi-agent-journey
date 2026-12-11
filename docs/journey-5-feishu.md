@@ -31,6 +31,8 @@ J5-07/J5-08 使用“单独发附件，再 @ 机器人提问”的真实群交�
 
 配置 `MOI_BASE_URL`、`MOI_PAT`、`MOI_J5_FEISHU_TARGET`。target 是 JSON，包含 `workspace_id`、`agent_id`、`ingress_connection_id`、`app_id`、`chat_id`、`user_open_id`、`bot_open_id`。它固定专用接收端，任何连接/工作区身份不匹配都停止。
 
+飞书问答使用目标智能体的默认模型。将专用测试智能体的默认模型设为 Auto，由 MOI 为每轮飞书问答选择模型。
+
 本地可复用官方 lark-cli 的专用 profile：设置 `MOI_J5_FEISHU_PROFILE`，可用 `MOI_J5_FEISHU_CLI` 显式指定二进制路径。Token 由 CLI 的本机安全存储管理，不导出本机钥匙串或 DPoP 私钥。
 
 ```sh

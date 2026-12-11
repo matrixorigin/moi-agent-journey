@@ -9,6 +9,7 @@ const fixture = `<!doctype html><meta charset="utf-8"><title>Browser fixture</ti
   <div data-testid="agent-selector"><span>MOMO 超级智能体</span></div>
   <button data-testid="agent-workbench-new-chat-btn">新建对话</button>
   <button data-testid="model-selector">deepseek-v4.1-flash</button>
+  <button data-testid="model-dd-auto" hidden>Auto</button>
   <div data-testid="chat-messages"></div>
   <div data-testid="chat-input"><textarea></textarea></div>
   <button data-testid="send-btn">发送</button>
@@ -18,6 +19,11 @@ const mode = new URL(location.href).searchParams.get('mode');
 let phase = 'create';
 let agentName;
 const q = (id) => document.querySelector('[data-testid="' + id + '"]');
+q('model-selector').onclick = () => { q('model-dd-auto').hidden = false; };
+q('model-dd-auto').onclick = () => {
+  q('model-selector').textContent = 'Auto';
+  q('model-dd-auto').hidden = true;
+};
 if (mode === 'delayed-momo') {
   q('agent-selector').textContent = '加载中';
   setTimeout(() => { q('agent-selector').innerHTML = '<span>MOMO 超级智能体</span>'; }, 250);
@@ -33,7 +39,7 @@ q('send-btn').onclick = async () => {
   const agent = current === 'create' ? 'zero' : 'ag-test';
   await fetch('/newmoi/workspaces/ws/agents/' + agent + '/a2a', {
     method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ agent_id: agent, params: { message: {
+    body: JSON.stringify({ agent_id: agent, params: { model: q('model-selector').textContent.toLowerCase(), message: {
       contextId: 'conversation-' + current, messageId: 'message-' + current,
       parts: [{ kind: 'text', text }],
     } } }),
@@ -69,6 +75,7 @@ q('send-btn').onclick = async () => {
     open.onclick = () => {
       if (mode === 'streaming' && q('agent-chat-stop-btn')) return;
       phase = 'verify';
+      q('model-selector').textContent = 'deepseek-v4.1-flash';
       q('agent-selector').textContent = '';
       const selected = document.createElement('span');
       selected.textContent = agentName;
@@ -122,7 +129,7 @@ async function run(mode) {
   try {
     const result = await createAgentCandidate(page, {
       workspaceId: 'ws', agentName: 'J2-Test-42', marker: 'J2-MARKER-42',
-      model: 'deepseek-v4.1-flash', createPrompt: '请创建一个名为 J2-Test-42 的智能体。',
+      model: 'auto', createPrompt: '请创建一个名为 J2-Test-42 的智能体。',
       verifyPrompt: '请只回复这个标记：J2-MARKER-42', timeoutMs: 1800,
     }, (event) => events.push(event));
     return { result, events };
@@ -138,6 +145,7 @@ test('creates the agent through the UI and observes both real browser requests',
   assert.equal(result.checks.length, 6);
   assert.ok(result.checks.every((item) => item.passed));
   assert.deepEqual(events.filter((event) => event.kind === 'task_request').map((event) => event.phase), ['create', 'verify']);
+  assert.deepEqual(events.filter((event) => event.kind === 'task_request').map((event) => event.requested_model), ['auto', 'auto']);
 });
 
 test('waits for the default agent to load before starting the case', async () => {
