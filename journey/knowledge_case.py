@@ -413,16 +413,20 @@ def main(execution_type=None):
         source = args.evaluate_existing.resolve()
         saved = json.loads((source / 'result.json').read_text())
         prior_case = json.loads((source / 'execution-config.json').read_text())
+        prior_model = prior_case.get('model')
+        # The scoring route may change between runs; keep the original answer configuration.
         if (saved.get('case_id') != case['id'] or saved.get('workspace') != case['workspace'] or
-                prior_case != case or not saved.get('capture_complete')):
+                not isinstance(prior_model, str) or not prior_model or
+                prior_case != {**case, 'model': prior_model} or not saved.get('capture_complete')):
             raise Failure('invalid_saved_knowledge_execution')
         shutil.copytree(source, Path('results') / case['id'])
     batch = os.environ.get('MOI_J3_COMPACT_RECORDING') == '1' and args.evaluate_existing is None
     recorder = BatchEvidence if batch else Evidence
     evidence = recorder(Path('results') / case['id'], configured_secrets())
-    if saved is not None:
+    if saved is None:
+        evidence.write('execution-config.json', case)
+    else:
         evidence.write('evaluation-history/' + str(len(saved.get('evaluation_replays', [])) + 1) + '.json', saved)
-    evidence.write('execution-config.json', case)
     def timeout(signum, _frame):
         raise Failure('case_timeout' if signum == signal.SIGALRM else 'runner_canceled')
     signal.signal(signal.SIGALRM, timeout)

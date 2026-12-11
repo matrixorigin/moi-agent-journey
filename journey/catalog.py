@@ -89,7 +89,7 @@ def load_case(case_id):
     evaluation_timeout = case.get('evaluation_timeout_seconds')
     if evaluation_timeout is not None and (type(evaluation_timeout) is not int or evaluation_timeout <= 0):
         raise ValueError('invalid_evaluation_timeout:' + case_id)
-    case["model"] = config["model"]
+    case["model"] = suite.get("model", config["model"])
     return case
 
 

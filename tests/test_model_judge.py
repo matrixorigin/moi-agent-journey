@@ -33,7 +33,28 @@ class StructuredModelTests(unittest.TestCase):
         self.assertEqual(body['max_tokens'],16384)
         self.assertEqual(ex.report['model_evaluations'][0]['id'],'model-call')
         self.assertTrue((ex.evidence.root/'evaluations/test/response.json').exists())
+        ex.client.product.assert_not_called()
         ex.client.rpc.assert_not_called()
+
+    def test_auto_uses_current_agent_chat_default_for_structured_completion(self):
+        ex = self.execution()
+        ex.model = 'auto'
+        ex.client.product.return_value = {'default_model': 'configured-default'}
+        evaluate_model(ex, 'test', 'Evaluate', object_schema({'ok': {'type': 'boolean'}}))
+        ex.client.product.assert_called_once_with('GET', '/aistudio/model-policy')
+        self.assertEqual(ex.client.request.call_args.args[2]['model'], 'configured-default')
+        record = ex.report['model_evaluations'][0]
+        self.assertEqual((record['requested_model'], record['selected_model'], record['model']),
+                         ('auto', 'configured-default', 'actual-model'))
+
+    def test_auto_policy_without_default_records_failure_without_attempting_completion(self):
+        ex = self.execution()
+        ex.model = 'auto'
+        ex.client.product.return_value = {}
+        with self.assertRaisesRegex(Failure, 'judge_auto_model_unavailable'):
+            evaluate_model(ex, 'test', 'Evaluate', object_schema({}))
+        ex.client.request.assert_not_called()
+        self.assertEqual(ex.report['model_evaluations'][0]['state'], 'error')
 
     def test_incomplete_malformed_and_tool_responses_fail_once_with_original_response_retained(self):
         for kind in ['length','json','tools','refusal']:
