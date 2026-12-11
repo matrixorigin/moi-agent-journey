@@ -1,6 +1,6 @@
 /** The product interaction is shared by live QA and the offline browser fixture. */
 
-import { ScenarioFailure, openMomoConversation, requestFacts, waitVisible } from './agent-chat.mjs';
+import { ScenarioFailure, openMomoConversation, requestFacts, selectChatModel, waitVisible } from './agent-chat.mjs';
 
 function commitPath(request) {
   if (request.method() !== 'POST') return null;
@@ -158,6 +158,7 @@ export async function createAgentCandidate(page, options, observe = () => {}) {
     }
 
     phase = 'verify';
+    await selectChatModel(page, model, remaining);
     const verifyInput = page.getByTestId('chat-input').locator('textarea');
     await verifyInput.fill(verifyPrompt);
     try {
