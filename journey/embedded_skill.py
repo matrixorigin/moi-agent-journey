@@ -1,4 +1,4 @@
-"""Repeated prompt-only edits must not accumulate installed custom Skills."""
+"""Versioned prompt-only edits preserve package Skills and the current binding."""
 import time
 from urllib.parse import urlencode
 
@@ -8,8 +8,42 @@ from .builder_flow import AgentBuilderFlow
 from .client import Failure, error_record, segment
 
 
+SKILL_DEFINITION_FIELDS = ('instruction', 'description', 'category', 'routing_summary',
+                           'requirements', 'parameters_schema', 'output_contract')
+
+
+def versioned_skill_inventory(skills, previous, published_version):
+    """Allow historical versions or content reuse, but reject duplicates or mutation."""
+    if not skills or not previous:
+        return False
+    initial = previous[0]
+    expected_metadata = initial.get('metadata') or {}
+    if not expected_metadata.get('package_path') or not expected_metadata.get('agent_id'):
+        return False
+    by_id, versions = {}, set()
+    for skill in skills:
+        metadata = skill.get('metadata') or {}
+        identity = (metadata.get('agent_version'), metadata.get('package_path'))
+        if (not skill.get('id') or skill['id'] in by_id or not identity[0] or identity in versions or
+                skill.get('workspace_id') != initial.get('workspace_id') or
+                metadata.get('agent_id') != expected_metadata['agent_id'] or
+                metadata.get('package_path') != expected_metadata['package_path'] or
+                metadata.get('package_skill_name') != expected_metadata.get('package_skill_name') or
+                metadata.get('agent_package_custom_skill') is not True):
+            return False
+        by_id[skill['id']], versions = skill, versions | {identity}
+    if any(old['id'] not in by_id or any(by_id[old['id']].get(key) != old.get(key)
+            for key in (*SKILL_DEFINITION_FIELDS, 'status', 'source_ref', 'metadata')) for old in previous):
+        return False
+    old_ids = {old['id'] for old in previous}
+    added = [skill for key, skill in by_id.items() if key not in old_ids]
+    return (len(added) <= 1 and all(skill.get('status') == 'active' and
+            skill['metadata']['agent_version'] == published_version and
+            all(skill.get(key) == initial.get(key) for key in SKILL_DEFINITION_FIELDS) for skill in added))
+
+
 class EmbeddedSkillJourney(AgentPackageJourney):
-    modes = {'embedded_skill'}
+    modes = {'embedded_skill', 'embedded_skill_v2'}
 
     def __init__(self, execution, definition, checks):
         super().__init__(execution, definition, checks)
@@ -47,6 +81,9 @@ class EmbeddedSkillJourney(AgentPackageJourney):
         super().prepare()
         initial = self.owned_skills()
         self.record('包内 Skill 仅安装一次', len(initial) == 1, 'embedded_skill_initial_count', required=True)
+        previous_skills = initial
+        if self.mode == 'embedded_skill_v2':
+            self.execution.evidence.write('embedded-skills/initial.json', initial)
         self.builder = AgentBuilderFlow(self.execution, self.session_id, self.checks, [self.agent_id])
         self.builder.owned_published.add(self.agent_id)
         version = '1.0.0'
@@ -80,9 +117,15 @@ class EmbeddedSkillJourney(AgentPackageJourney):
                 'prompt_revision_changed_configuration')
             skills = self.owned_skills()
             self.execution.evidence.write('embedded-skills/revision-' + str(revision) + '.json', skills)
-            self.record('提示词修改不累积重复的已安装 Skill ' + str(revision),
-                        len([item for item in skills if item.get('status') != 'archived']) == 1,
-                        'prompt_revision_duplicates_installed_skill')
+            if self.mode == 'embedded_skill_v2':
+                self.record('提示词修改保持版本化 Skill 无重复且历史定义不变 ' + str(revision),
+                            versioned_skill_inventory(skills, previous_skills, version),
+                            'embedded_skill_version_inventory_invalid')
+            else:
+                self.record('提示词修改不累积重复的已安装 Skill ' + str(revision),
+                            len([item for item in skills if item.get('status') != 'archived']) == 1,
+                            'prompt_revision_duplicates_installed_skill')
+            previous_skills = skills
             binding = self.request('GET', self.agent_path + '/bindings')
             refs = [ref for ref in binding.get('skills', []) if ref.get('binding_source') == 'agent_package' and
                     ref.get('workspace_id') == self.workspace]
@@ -91,7 +134,8 @@ class EmbeddedSkillJourney(AgentPackageJourney):
                     item.get('instruction') == initial[0].get('instruction') for item in skills),
                 'embedded_skill_binding_corrupted', required=True)
             self.state['current_skill_id'] = refs[0]['id']
-        return {'embedded_skill_id': self.state['current_skill_id'], 'embedded_marker': self.marker}
+        return {'embedded_skill_id': self.state['current_skill_id'], 'embedded_marker': self.marker,
+                'embedded_workspace_id': self.workspace, 'embedded_agent_id': self.agent_id}
 
     def cleanup(self, *, dependencies_confirmed):
         before = len(self.execution.report['harness_errors'])
