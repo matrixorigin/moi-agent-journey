@@ -58,12 +58,10 @@ export async function openMomoConversation(page, workspaceId, model, remaining) 
 export async function selectChatModel(page, model, remaining) {
   const modelSelector = page.getByTestId('model-selector');
   await waitVisible(modelSelector, remaining(), 'setup', 'model_selector_unavailable');
-  const auto = model === 'auto';
-  const selected = modelSelector.filter({ hasText: auto ? /^auto$/i : model });
+  const selected = modelSelector.filter({ hasText: model });
   if (await selected.isVisible()) return;
   await modelSelector.click({ timeout: remaining() });
-  const modelOption = auto ? page.getByTestId('model-dd-auto') :
-    page.locator('[data-testid^="model-dd-"]').filter({ hasText: model }).first();
+  const modelOption = page.locator('[data-testid^="model-dd-"]').filter({ hasText: model }).first();
   await waitVisible(modelOption, remaining(), 'setup', 'configured_model_unavailable');
   await modelOption.click({ timeout: remaining() });
   await waitVisible(selected, remaining(), 'setup', 'configured_model_not_selected');
