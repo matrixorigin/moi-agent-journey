@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "J6-621",
+  "title": "Document parsing · 177两行三列表问题手绘多个流程图.docx",
+  "task_family": "document_parsing",
+  "executor": "api",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "半导体场景模拟数据",
+    "case_id": "8042e0990aff",
+    "format": "docx",
+    "source_file": "source/cases/8042e0990aff/177两行三列表问题手绘多个流程图.docx",
+    "source_sha256": "cc5649b6ddcfb20030e51d3dab9e75cddbb14f3da118d25ec115c291e4501d07",
+    "golden_file": "source/cases/8042e0990aff/177两行三列表问题手绘多个流程图.docx.json",
+    "golden_sha256": "abca0720ee7f08f64e91b872a697e3e7e08c753c76727ddffe27004429772ff4",
+    "golden_reviewed": true,
+    "manifest_path": "source/semiconductor-private-manifest.json",
+    "manifest_sha256": "cad3aa728a6151acd6be3d70dd873db1d97ba66e5a3846d4e7bc96d18c2b3c85",
+    "scorer": {
+      "repository": "matrixorigin/moi-parse-bench",
+      "commit": "06faf76112c998835f0f9ca174a5f2d311d559f2",
+      "package": "moi-parsing-benchmark",
+      "package_version": "1.0.0",
+      "contract": "semiconductor-private-score-v1"
+    }
+  },
+  "parsing": {
+    "page_count": 2,
+    "parser_page_count": 2
+  },
+  "acceptance": {
+    "expected_result": "Parse the actual source document and score the real output against the reviewed Golden using the pinned scorer; retain the per-dimension result.",
+    "null_policy": "Missing parser output, execution evidence, or scorer evidence is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-760",
+    "source_scope": "document_parsing_50",
+    "family": "document_parsing",
+    "source_executor": "document_parsing",
+    "source_case_sha256": "6ea8cd63e2b4a65000af1ee6d90d5e40f71204e9eeac1ee04945ad6a93a1dcc2",
+    "local_paths_rebased": 0
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "J6-104",
+  "workspace": "journey-6",
+  "title": "Enron m11_recipient_sequence_extremes · medium",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "Enron Golden50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "m11_recipient_sequence_extremes",
+    "difficulty": "medium",
+    "database": "enron_eval"
+  },
+  "assets": [],
+  "oracles": [],
+  "enron": {
+    "question_id": "m11_recipient_sequence_extremes",
+    "question": "哪些邮件的收件人序号范围最大？分别计算每封邮件enron_emailto中的最大nthto和enron_emailxto中的最大nthxto，缺失时按0处理；列出两者最大值较大的前10封邮件，返回邮件ID、主题、最大nthto和最大nthxto，先按两者中的较大值降序、再按邮件ID升序排列。",
+    "difficulty": "medium",
+    "source_database": "enron_eval",
+    "database": "migration_c_enron_aa94705e",
+    "golden_sql": "WITH to_seq AS (\n  SELECT `id`, MAX(`nthto`) AS max_nthto\n  FROM `enron_emailto`\n  GROUP BY `id`\n), xto_seq AS (\n  SELECT `id`, MAX(`nthxto`) AS max_nthxto\n  FROM `enron_emailxto`\n  GROUP BY `id`\n)\nSELECT i.`id`, i.`subject`,\n       COALESCE(t.max_nthto, 0) AS max_nthto,\n       COALESCE(x.max_nthxto, 0) AS max_nthxto\nFROM `enron_emailinfo` AS i\nLEFT JOIN to_seq AS t ON t.`id` = i.`id`\nLEFT JOIN xto_seq AS x ON x.`id` = i.`id`\nORDER BY GREATEST(COALESCE(t.max_nthto, 0), COALESCE(x.max_nthxto, 0)) DESC,\n         i.`id` ASC\nLIMIT 10",
+    "ordered": true,
+    "executor_revision": "executor-native-result-replay-v2",
+    "case_revision": "case-unchanged-v1"
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `migration_c_enron_aa94705e` 回答下面的 Enron NL2SQL 问题。\n问题：哪些邮件的收件人序号范围最大？分别计算每封邮件enron_emailto中的最大nthto和enron_emailxto中的最大nthxto，缺失时按0处理；列出两者最大值较大的前10封邮件，返回邮件ID、主题、最大nthto和最大nthxto，先按两者中的较大值降序、再按邮件ID升序排列。\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db migration_c_enron_aa94705e --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-213",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_enron",
+    "source_executor": "api",
+    "source_case_sha256": "1f3fcc4fc2ab3e1e26218a2f1c612f8431ac380ae6fd457122806f7aae3ec246",
+    "local_paths_rebased": 0
+  }
+}

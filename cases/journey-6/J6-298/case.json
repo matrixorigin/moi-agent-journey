@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "id": "J6-298",
+  "workspace": "journey-6",
+  "title": "KLEISTER extraction J2-437",
+  "executor": "api",
+  "timeout_seconds": 1200,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "Kleister-NDA",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "path": "moi-benchmark/document-extracting/datasets/Kleister-NDA/dev-0/in.tsv.xz",
+    "case_id": "762b493ffbbb2eeaa53b4acb586ba2f8",
+    "stable_index": 43
+  },
+  "assets": [],
+  "oracles": [],
+  "fixtures": [
+    {
+      "path": "source.pdf",
+      "sha256": "ee1733ac76afd7e1488779fcec28e58699b56c6a4659c2d01e85eb3e9e4c0f21"
+    }
+  ],
+  "extraction": {
+    "dataset": "kleister",
+    "source_case_id": "762b493ffbbb2eeaa53b4acb586ba2f8",
+    "stable_index": 43,
+    "fields": [
+      "effective_date",
+      "jurisdiction",
+      "party",
+      "term"
+    ],
+    "golden": {
+      "effective_date": [
+        "2007-05-09"
+      ],
+      "jurisdiction": [
+        "Delaware"
+      ],
+      "party": [
+        "Opsware_Inc.",
+        "Hewlett-Packard_Company"
+      ],
+      "term": [
+        "12_months"
+      ]
+    },
+    "evaluator": "moi-benchmark v1.3 with robust-case v1.5 normalization",
+    "scoring_eligible": true
+  },
+  "robustness_review": {
+    "status": "accepted_review",
+    "quality_tier": "review_evidence_reviewed",
+    "quality_flags": {
+      "complete_four_fields": true,
+      "iso_effective_date": true,
+      "normalized_term": true,
+      "party_count_1_to_4": true,
+      "jurisdiction_present": true,
+      "party_not_role_or_group_alias": false,
+      "party_found_in_preamble": true
+    },
+    "golden_revision": null,
+    "replacement_from_backup_id": null,
+    "prompt_revision": "prompt-v2-json-types"
+  },
+  "sessions": [
+    {
+      "id": "extract",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "extract",
+          "prompt": "请从本消息附加的 NDA 合同 PDF `source.pdf` 中提取四个字段：effective_date、jurisdiction、party、term。\n必须在 MOI 真实远程沙箱中使用工具实际读取和解析附件；可使用 PDF 技能或沙箱内的 PDF/OCR 工具。不得只根据文件名猜测，不得使用外部答案。\neffective_date 是当前附件所涉协议的生效日期，归一化为 YYYY-MM-DD。只采用明确标为 Effective Date、Revised Effective Date、Amendment Date 的日期，或协议通过 as of、confirmed and agreed as of the date written above 等表述明确回指的日期；协议明确规定以最晚签署页日期为合同日期时，按该特别约定提取。不得把单纯签署日、双方中较晚签署日、信函页眉日期或归档日自动视为生效日期。附件是修订案时，提取该修订案日期，不替换为被修订原协议日期；无充分日期依据时填 null。\njurisdiction 是协议明确约定的 governing law、管辖国家或州，不得根据地址或主体注册地址猜测。输出国家或州的通用短名，并使用下划线表示空格；省略 State of、Commonwealth of 等不构成法域差异的前缀。仅约定 FERC 或 court of competent jurisdiction 而未指明国家或州时填 null。\nparty 是全部可具名识别的合同法定主体组成的字符串数组。以序言的 by and between/by and among 及 Party 定义为主要依据，并纳入被明确列入合同主体集合、承担合同义务的具名成员；独立签署且承担实体义务也可佐证主体身份。集合别名本身不是额外法定主体，应输出其中具名成员，但不得展开未具名的 subsidiaries、affiliates、employees 或 representatives。不得输出 Recipient、Discloser、Company、Employer 等角色名，不得输出空白占位符、签署人、联系人、顾问或仅属第三方受益人的主体，除非其另有独立合同主体依据。每个法定主体只输出一次；DBA/doing business as 后的商业别名不另列主体，规范输出仅保留法定名称。序言完整法定名称与签署页简写或明显文书不一致冲突时，以序言及 Party 定义为准。\nterm 是保密、非披露及限制使用义务的期限，不是一般合同期限。若一般合同终止期与保密义务存续期同时出现，优先提取明确适用于保密、非披露或限制使用义务的存续期；不得采用 standstill、non-solicitation、non-compete、雇佣期限等其他义务的期限。一般保密义务有固定期限，而 trade secret 等特定信息另有无限期例外时，仍输出一般固定期限。按条款明示的存续数值输出，不把合同期限与终止后的存续期自行相加。结果归一化为 number_unit，即数字与英文单数或复数单位之间使用下划线连接；没有可明确提取的固定期限时填 null；条款明确无限期、持续至信息合法公知，或仅约定终止后继续有效但没有固定截止日时，也填 null，不得输出 indefinite 等字符串。\njurisdiction、party 和 term 使用数据集归一化表示：空格和冒号替换为下划线。确实不存在或无法辨认的标量字段填 null；party 无法识别时返回空数组。不要猜测。\n最终只输出一个 JSON 对象，严格包含 effective_date、jurisdiction、party、term 四个键，不要 Markdown、代码围栏或解释。\n类型约束：effective_date、jurisdiction、term 的非空值都必须是 JSON 字符串；party 必须是 JSON 字符串数组。只有标量字段缺失或无法辨认时才使用 null。",
+          "attachments": [
+            "source.pdf"
+          ],
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-437",
+    "source_scope": "existing_expansion_100",
+    "family": "document_extraction",
+    "source_executor": "api",
+    "source_case_sha256": "c12a3820ea306434c695c8695ec761c8269642010e29ed33f16ce731334f8b42",
+    "local_paths_rebased": 1
+  }
+}

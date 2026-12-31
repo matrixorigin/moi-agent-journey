@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "J6-048",
+  "workspace": "journey-6",
+  "title": "Spider mix50_037 · concert_singer · medium",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "source": {
+    "benchmark": "Spider Mix50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "mix50_037",
+    "difficulty": "medium",
+    "database": "concert_singer"
+  },
+  "assets": [],
+  "oracles": [],
+  "spidermix": {
+    "question_id": "mix50_037",
+    "question": "Show the stadium name and capacity with most number of concerts in year 2014 or after.",
+    "difficulty": "medium",
+    "source_database": "concert_singer",
+    "database": "j2_migration_a_spider_concert",
+    "golden_sql": "SELECT T2.name ,  T2.capacity FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.year  >=  2014 GROUP BY T2.stadium_id ORDER BY count(*) DESC LIMIT 1",
+    "ordered": true
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `j2_migration_a_spider_concert` 回答下面的 NL2SQL 问题。\n问题：Show the stadium name and capacity with most number of concerts in year 2014 or after.\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db j2_migration_a_spider_concert --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-157",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_spider",
+    "source_executor": "api",
+    "source_case_sha256": "b8b3bb03be8d148c1b82e978cacc4797a499d6d6dede8cf8dc6aaea422a9432a",
+    "local_paths_rebased": 0
+  }
+}

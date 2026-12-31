@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "id": "J6-243",
+  "workspace": "journey-6",
+  "title": "SROIE extraction J2-382",
+  "executor": "api",
+  "timeout_seconds": 1200,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "SROIE2019",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "path": "moi-benchmark/document-extracting/datasets/SROIE2019/train/box/X51007103692.txt",
+    "case_id": "X51007103692",
+    "stable_index": null
+  },
+  "assets": [],
+  "oracles": [],
+  "fixtures": [
+    {
+      "path": "source.pdf",
+      "sha256": "db849e5f8e096334e5d1f12f629199da200e93e2fd7e8b6abffabfd54e07862e"
+    }
+  ],
+  "extraction": {
+    "dataset": "sroie",
+    "source_case_id": "X51007103692",
+    "stable_index": null,
+    "fields": [
+      "company",
+      "date",
+      "address",
+      "total"
+    ],
+    "golden": {
+      "company": [
+        "MR. D.I.Y. (M) SDN BHD"
+      ],
+      "date": [
+        "28-04-18"
+      ],
+      "address": [
+        "LOT 1851-A & 1851-B, JALAN KPB 6, KAWASAN PERINDUSTRIAN BALAKONG, 43300 SERI KEMBANGAN, SELANGOR"
+      ],
+      "total": [
+        "53.20"
+      ]
+    },
+    "evaluator": "moi-benchmark v1.3 with fail31 v1.6 evidenced normalization",
+    "scoring_eligible": true
+  },
+  "robustness_review": {
+    "status": "accepted_fail31_root_cause_revision",
+    "quality_tier": "A",
+    "quality_flags": {
+      "all_four_fields_present": true,
+      "date_parseable": true,
+      "box_nonempty": true,
+      "gold_company_in_box": true,
+      "gold_address_in_box": false,
+      "gold_total_in_box": true,
+      "box_text_columns_aligned": true
+    },
+    "golden_revision": null,
+    "replacement_from_backup_id": null,
+    "prompt_revision": "prompt-v2-json-types",
+    "fail31_revision": {
+      "baseline_run_id": "j2-moi-benchmark-expansion100-20261229-batch-03-prompt-v2",
+      "primary_root_cause": "scorer_date_format",
+      "actions": [
+        "scoring_v16_date_formats"
+      ],
+      "golden_changed": false
+    }
+  },
+  "sessions": [
+    {
+      "id": "extract",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "extract",
+          "prompt": "请从本消息附加的票据 PDF `source.pdf` 中提取四个字段：company、date、address、total。\n必须在 MOI 真实远程沙箱中使用工具实际读取和解析附件；可使用 PDF 技能、图片检查或沙箱内的 OCR 工具。不得只根据文件名猜测，不得使用外部答案。\ncompany 是票据出具方/商户名称，不要返回客户、商场管理方或分店描述；以票据标题中的商户名称为准，去掉公司注册号和 GST 等标识。\naddress 是同一票据出具方的地址，按原文顺序合并多行，不要补入其他门店或外部地址。\ndate 是本次交易日期，归一化为 YYYY-MM-DD，不要使用打印时间、归档日期或其他单据日期。\ntotal 是本次交易最终应付总额，优先取 TOTAL/TOTAL SALES INCL GST/TOTAL AFTER ADJ INCL GST 等最终总额；不得使用 SUB-TOTAL、CASH、CHANGE、税额或抹零前金额。只返回数值，不包含币种符号。\n字段确实不存在或经视觉检查仍无法辨认时填 null，不要猜测。最终只输出一个 JSON 对象，严格包含 company、date、address、total 四个键，不要 Markdown、代码围栏或解释。\n类型约束：company、date、address、total 四个字段的非空值都必须是 JSON 字符串；所有字符串值必须加双引号，不得把 total 输出为未加引号的 JSON 数字。只有字段缺失或无法辨认时才使用 null。\n\n稳健性补充：\n- company 同时出现品牌/分店标题和带法定公司后缀的出具方名称时，优先取完整法定公司名称；只有没有法定名称时才取品牌标题。逐字核对标题，不按常见品牌或拼写猜测。\n- address 保留地址块中紧跟城市/州属、位于 GST/税号之前的门店编号或网点标识行。按原文保留拼写、分词和编号，不擅自纠字、补字或省略。\n",
+          "attachments": [
+            "source.pdf"
+          ],
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-382",
+    "source_scope": "existing_expansion_100",
+    "family": "document_extraction",
+    "source_executor": "api",
+    "source_case_sha256": "e311b9bbc52ebac6dcb3fc9393cbbfe52ae58dcc42c132da7161ec7c13147ffb",
+    "local_paths_rebased": 1
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "J6-110",
+  "workspace": "journey-6",
+  "title": "Enron m17_reply_orig_header_details · medium",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "Enron Golden50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "m17_reply_orig_header_details",
+    "difficulty": "medium",
+    "database": "enron_eval"
+  },
+  "assets": [],
+  "oracles": [],
+  "enron": {
+    "question_id": "m17_reply_orig_header_details",
+    "question": "列出主题去除首尾空格后忽略大小写以“Re:”开头、且存在nth=1历史邮件头的当前邮件；返回当前邮件ID、当前主题，以及nth=1历史邮件头的subject、from、to、xfrom和xto，按当前邮件ID升序排列。历史邮件头字段均来自enron_emailorig。",
+    "difficulty": "medium",
+    "source_database": "enron_eval",
+    "database": "migration_c_enron_aa94705e",
+    "golden_sql": "SELECT\n  i.`id`,\n  i.`subject` AS current_subject,\n  o.`subject` AS original_subject,\n  o.`from` AS original_from,\n  o.`to` AS original_to,\n  o.`xfrom` AS original_xfrom,\n  o.`xto` AS original_xto\nFROM `enron_emailinfo` AS i\nJOIN `enron_emailorig` AS o ON o.`id` = i.`id` AND o.`nth` = 1\nWHERE LOWER(TRIM(i.`subject`)) LIKE 're:%'\nORDER BY i.`id` ASC",
+    "ordered": true,
+    "executor_revision": "executor-native-result-replay-v2",
+    "case_revision": "case-unchanged-v1"
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `migration_c_enron_aa94705e` 回答下面的 Enron NL2SQL 问题。\n问题：列出主题去除首尾空格后忽略大小写以“Re:”开头、且存在nth=1历史邮件头的当前邮件；返回当前邮件ID、当前主题，以及nth=1历史邮件头的subject、from、to、xfrom和xto，按当前邮件ID升序排列。历史邮件头字段均来自enron_emailorig。\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db migration_c_enron_aa94705e --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-219",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_enron",
+    "source_executor": "api",
+    "source_case_sha256": "677e3168e24079a7f41bd43dadd5f771f761c737b3de8e6ea6281f4ccbba4dbd",
+    "local_paths_rebased": 0
+  }
+}

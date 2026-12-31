@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "J6-016",
+  "workspace": "journey-6",
+  "title": "生成内容完整且可读的 PDF 并下载核验",
+  "executor": "api",
+  "source": {
+    "benchmark": "MOI product journey"
+  },
+  "assets": [],
+  "oracles": [],
+  "timeout_seconds": 600,
+  "fixtures": [],
+  "random_tokens": [
+    "filename",
+    "content"
+  ],
+  "sessions": [
+    {
+      "id": "pdf",
+      "delivery_kind": "file",
+      "expected_checks": 7,
+      "turns": [
+        {
+          "phase": "generate",
+          "prompt": "请使用 PDF 技能（moi.agent.momo.skill.pdf）生成并交付一页 PDF 文件 {filename}.pdf，内容为项目发布简报。页面顶部标题为“{content} 项目发布简报”，居中且字号至少 20 磅。按顺序包含“项目概况”“里程碑”“风险与下一步”三个章节。项目概况必须写出“项目编号 {content}”和“覆盖 Web 与移动端，不包含数据迁移。”。里程碑使用表格呈现三列表头“阶段、日期、交付物”，两行数据为“开发完成、2027-01-10、功能测试版本”和“验收发布、2027-01-20、正式发布版本”。风险与下一步列出“搜索服务配额不足时提前申请扩容。”和“1 月 15 日前完成验收反馈。”。所有文字至少 9 磅，页面四周至少保留 12 磅空白，不得出现文字越界、重叠、截断、乱码或未替换占位符。",
+          "action": {
+            "type": "deliver_pdf_with_skill",
+            "skill_id": "moi.agent.momo.skill.pdf",
+            "skill_path": "workspace",
+            "filename": "{filename}.pdf",
+            "content": "{content}",
+            "quality": {
+              "title": "{content} 项目发布简报",
+              "sections": [
+                "项目概况",
+                "里程碑",
+                "风险与下一步"
+              ],
+              "required_text": [
+                "{content} 项目发布简报",
+                "项目编号 {content}",
+                "覆盖 Web 与移动端，不包含数据迁移。",
+                "项目概况",
+                "里程碑",
+                "风险与下一步",
+                "阶段",
+                "日期",
+                "交付物",
+                "开发完成",
+                "2027-01-10",
+                "功能测试版本",
+                "验收发布",
+                "2027-01-20",
+                "正式发布版本",
+                "搜索服务配额不足时提前申请扩容。",
+                "1 月 15 日前完成验收反馈。"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-57",
+    "source_scope": "existing_base_173",
+    "family": "legacy_api",
+    "source_executor": "api",
+    "source_case_sha256": "04ce3043d0e3480fee5c8d7ec78760a9912245297a8f295143229cc8447fa9f1",
+    "local_paths_rebased": 0
+  }
+}

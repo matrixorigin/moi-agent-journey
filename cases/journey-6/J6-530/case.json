@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "J6-530",
+  "title": "Memoria low-confidence-governance · lcg-formal-030-tier-comparison",
+  "task_family": "memoria",
+  "executor": "knowledge",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "low-confidence-governance",
+    "case_id": "lcg-formal-030-tier-comparison",
+    "case_sha256": "672cc2a9ed196ab565bfe0eb047ea01952ffe80bf9ab82a3ab6329286b8b7a16",
+    "dataset_path": "source/low-confidence-governance/low-confidence-governance-formal-v1.jsonl",
+    "dataset_sha256": "4adc22ffd5d44e2d950dfa0cc148b578992e88958c1b05f6f28231db98f945c1",
+    "schema_path": "source/low-confidence-governance/low-confidence-governance-formal-v1.schema.json",
+    "schema_sha256": "14de9adb0536c5b40bdd114d79caf62e228f536eeaff1a922bba71242cafc66a",
+    "runner_path": "runner/run_low_confidence_governance_formal.py",
+    "runner_sha256": "7a0177b099688b5eeeb48d1e81d90248126aba5554ecfc09a63e5a0a75cfcf43"
+  },
+  "memoria": {
+    "suite": "low-confidence-governance-formal-v1",
+    "category": "tier_comparison",
+    "subtype": "t2_vs_t4",
+    "tags": [
+      "tier-comparison",
+      "t2",
+      "t4"
+    ],
+    "operations_count": 9,
+    "assertions_count": 11
+  },
+  "acceptance": {
+    "contract": "original-formal-runner-v1",
+    "expected_result": "All source-defined operations and assertions must pass; product failures never rewrite the source expectations.",
+    "null_policy": "Missing execution evidence or unavailable scoring is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-669",
+    "source_scope": "prior_memoria_200",
+    "family": "knowledge_base_qa",
+    "source_executor": "memoria_feature",
+    "source_case_sha256": "1c96ca3590a00df64fc63e4874fb65007709eb26b16d4a19340e8c2b8a1994ef",
+    "local_paths_rebased": 0
+  }
+}

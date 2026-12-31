@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "J6-623",
+  "title": "Document parsing · 183LC-ZXQ1 FAB5表格列错位.docx",
+  "task_family": "document_parsing",
+  "executor": "api",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "半导体场景模拟数据",
+    "case_id": "599b5aee4c7a",
+    "format": "docx",
+    "source_file": "source/cases/599b5aee4c7a/183LC-ZXQ1 FAB5表格列错位.docx",
+    "source_sha256": "f836930dd309300ddce831efff801f4f14dd52d2e32e026a08e2ff40bedf294f",
+    "golden_file": "source/cases/599b5aee4c7a/183LC-ZXQ1 FAB5表格列错位.docx.json",
+    "golden_sha256": "a9c53753b550c686ac0d15e2a84fc8445511df779f8ef63dd91dc645802ed800",
+    "golden_reviewed": true,
+    "manifest_path": "source/semiconductor-private-manifest.json",
+    "manifest_sha256": "cad3aa728a6151acd6be3d70dd873db1d97ba66e5a3846d4e7bc96d18c2b3c85",
+    "scorer": {
+      "repository": "matrixorigin/moi-parse-bench",
+      "commit": "06faf76112c998835f0f9ca174a5f2d311d559f2",
+      "package": "moi-parsing-benchmark",
+      "package_version": "1.0.0",
+      "contract": "semiconductor-private-score-v1"
+    }
+  },
+  "parsing": {
+    "page_count": 1,
+    "parser_page_count": 1
+  },
+  "acceptance": {
+    "expected_result": "Parse the actual source document and score the real output against the reviewed Golden using the pinned scorer; retain the per-dimension result.",
+    "null_policy": "Missing parser output, execution evidence, or scorer evidence is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-762",
+    "source_scope": "document_parsing_50",
+    "family": "document_parsing",
+    "source_executor": "document_parsing",
+    "source_case_sha256": "8568af531f727b090998f8224d0d9a461b366ebe220a57c9c7446f094c00b95d",
+    "local_paths_rebased": 0
+  }
+}

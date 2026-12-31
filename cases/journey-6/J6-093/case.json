@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "J6-093",
+  "workspace": "journey-6",
+  "title": "Enron e20_campbell_source_sequence · easy",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "Enron Golden50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "e20_campbell_source_sequence",
+    "difficulty": "easy",
+    "database": "enron_eval"
+  },
+  "assets": [],
+  "oracles": [],
+  "enron": {
+    "question_id": "e20_campbell_source_sequence",
+    "question": "列出campbell-l员工目录中all_documents文件夹里原始序号nnn最大的10封邮件，返回邮件ID、nnn、主题和标准发件地址，按nnn降序、邮件ID降序排列；nnn表示原始序号，不是邮件数量。",
+    "difficulty": "easy",
+    "source_database": "enron_eval",
+    "database": "migration_b_enron_6db22006",
+    "golden_sql": "SELECT e.`id`, e.`nnn`, i.`subject`, i.`from` AS sender\nFROM `enron_email` AS e\nJOIN `enron_emailinfo` AS i ON i.`id` = e.`id`\nWHERE e.`people` = 'campbell-l'\n  AND e.`mailbox` = 'all_documents'\nORDER BY e.`nnn` DESC, e.`id` DESC\nLIMIT 10",
+    "ordered": true,
+    "executor_revision": "executor-native-result-replay-v2",
+    "case_revision": "case-unchanged-v1"
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `migration_b_enron_6db22006` 回答下面的 Enron NL2SQL 问题。\n问题：列出campbell-l员工目录中all_documents文件夹里原始序号nnn最大的10封邮件，返回邮件ID、nnn、主题和标准发件地址，按nnn降序、邮件ID降序排列；nnn表示原始序号，不是邮件数量。\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db migration_b_enron_6db22006 --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-202",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_enron",
+    "source_executor": "api",
+    "source_case_sha256": "e1e31320867cb9daa3d2035f1e06c1b8e07189bf6386dfce6e51e008e3a85493",
+    "local_paths_rebased": 0
+  }
+}

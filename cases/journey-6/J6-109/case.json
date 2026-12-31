@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "J6-109",
+  "workspace": "journey-6",
+  "title": "Enron m16_deleted_items_owners · medium",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "Enron Golden50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "m16_deleted_items_owners",
+    "difficulty": "medium",
+    "database": "enron_eval"
+  },
+  "assets": [],
+  "oracles": [],
+  "enron": {
+    "question_id": "m16_deleted_items_owners",
+    "question": "哪些人的deleted_items文件夹里有邮件？分别有多少封？",
+    "difficulty": "medium",
+    "source_database": "enron_eval",
+    "database": "migration_c_enron_aa94705e",
+    "golden_sql": "SELECT TRIM(`people`) AS people, COUNT(DISTINCT `id`) AS email_count\nFROM `enron_email`\nWHERE `mailbox` = 'deleted_items'\n  AND `people` IS NOT NULL AND TRIM(`people`) <> ''\nGROUP BY TRIM(`people`)\nORDER BY email_count DESC, people ASC",
+    "ordered": true
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `migration_c_enron_aa94705e` 回答下面的 Enron NL2SQL 问题。\n问题：哪些人的deleted_items文件夹里有邮件？分别有多少封？\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db migration_c_enron_aa94705e --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-218",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_enron",
+    "source_executor": "api",
+    "source_case_sha256": "cd9e1b40f9a6f68dc7f4c2dd1329adef9d91971e3e5c378c34c717853b79a45a",
+    "local_paths_rebased": 0
+  }
+}

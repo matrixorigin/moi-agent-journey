@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "J6-622",
+  "title": "Document parsing · 180标题和页眉相似丢失标题.doc",
+  "task_family": "document_parsing",
+  "executor": "api",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "半导体场景模拟数据",
+    "case_id": "2f2741f38278",
+    "format": "doc",
+    "source_file": "source/cases/2f2741f38278/180标题和页眉相似丢失标题.doc",
+    "source_sha256": "f9861997612c92c7a70457a91b46c4955f6f7055923d8e4246fffb2979c6ea13",
+    "golden_file": "source/cases/2f2741f38278/180标题和页眉相似丢失标题.doc.json",
+    "golden_sha256": "c32668f9387b38aa128bd3694b7892836e40f91fcd3373f3e95a83f195b84782",
+    "golden_reviewed": true,
+    "manifest_path": "source/semiconductor-private-manifest.json",
+    "manifest_sha256": "cad3aa728a6151acd6be3d70dd873db1d97ba66e5a3846d4e7bc96d18c2b3c85",
+    "scorer": {
+      "repository": "matrixorigin/moi-parse-bench",
+      "commit": "06faf76112c998835f0f9ca174a5f2d311d559f2",
+      "package": "moi-parsing-benchmark",
+      "package_version": "1.0.0",
+      "contract": "semiconductor-private-score-v1"
+    }
+  },
+  "parsing": {
+    "page_count": 2,
+    "parser_page_count": 2
+  },
+  "acceptance": {
+    "expected_result": "Parse the actual source document and score the real output against the reviewed Golden using the pinned scorer; retain the per-dimension result.",
+    "null_policy": "Missing parser output, execution evidence, or scorer evidence is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-761",
+    "source_scope": "document_parsing_50",
+    "family": "document_parsing",
+    "source_executor": "document_parsing",
+    "source_case_sha256": "022c0e4ccf46d516985494409dd0b0176328c2ca0e2ea0f83ee52ccae59e610d",
+    "local_paths_rebased": 0
+  }
+}

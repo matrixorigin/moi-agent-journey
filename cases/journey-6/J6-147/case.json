@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "J6-147",
+  "workspace": "journey-6",
+  "title": "SROIE 24 · X51005711404",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "source": {
+    "benchmark": "SROIE2019",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "stable_index": 24,
+    "case_id": "X51005711404"
+  },
+  "assets": [],
+  "oracles": [],
+  "fixtures": [
+    {
+      "path": "receipt.pdf",
+      "sha256": "2b00613c15d9a7adf44366b15f8a20cb0102da2a5a83e1ee21e868fcfc92a59d"
+    }
+  ],
+  "sroie": {
+    "stable_index": 24,
+    "source_case_id": "X51005711404",
+    "fields": [
+      "company",
+      "date",
+      "address",
+      "total"
+    ],
+    "golden": {
+      "company": "RESTORAN WAN SHENG",
+      "date": "14-03-2018",
+      "address": "NO.2, JALAN TEMENGGUNG 19/9, SEKSYEN 9, BANDAR MAHKOTA CHERAS, 43200 CHERAS, SELANGOR",
+      "total": "4.80"
+    }
+  },
+  "sessions": [
+    {
+      "id": "extract",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "extract",
+          "prompt": "请从本消息附加的收据 PDF `X51005711404.pdf` 中提取四个字段：company、date、address、total。\n必须在 MOI 真实远程沙箱中使用工具实际读取和解析附件；可使用 PDF 技能或沙箱内的 PDF/OCR 工具。不得只根据文件名猜测，不得使用外部答案。\ncompany 是商户名称，date 是收据日期，address 是商户完整地址，total 是最终应付总额。字段值保持收据原文；确实无法辨认的字段填 null。\n最终只输出一个 JSON 对象，严格包含 company、date、address、total 四个键，不要 Markdown、代码围栏或解释。",
+          "attachments": [
+            "receipt.pdf"
+          ],
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-256",
+    "source_scope": "existing_base_173",
+    "family": "document_extraction",
+    "source_executor": "api",
+    "source_case_sha256": "d37aa3a94ca19a16387603854161b62796faecf180e7363cc3e589281fb38bfb",
+    "local_paths_rebased": 0
+  }
+}

@@ -43,7 +43,7 @@ class WorkspaceSelectionTests(unittest.TestCase):
 
     def test_all_preserves_every_workspace_including_empty_suites(self):
         self.assertEqual([item['workspace'] for item in self.plan('all')],
-                         ['journey-1', 'journey-2', 'journey-3', 'journey-4', 'journey-5'])
+                         ['journey-1', 'journey-2', 'journey-3', 'journey-4', 'journey-5', 'journey-6'])
 
     def test_combined_github_bundle_does_not_count_or_copy_journey_3(self):
         with tempfile.TemporaryDirectory() as directory:

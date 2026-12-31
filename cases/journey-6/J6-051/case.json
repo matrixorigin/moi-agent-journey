@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "J6-051",
+  "workspace": "journey-6",
+  "title": "Spider mix50_046 · pets_1 · hard",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "source": {
+    "benchmark": "Spider Mix50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "mix50_046",
+    "difficulty": "hard",
+    "database": "pets_1"
+  },
+  "assets": [],
+  "oracles": [],
+  "spidermix": {
+    "question_id": "mix50_046",
+    "question": "What are the ids of the students who do not own cats as pets?",
+    "difficulty": "hard",
+    "source_database": "pets_1",
+    "database": "j2_migration_a_spider_pets_1",
+    "golden_sql": "SELECT stuid FROM student EXCEPT SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat'",
+    "ordered": false
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `j2_migration_a_spider_pets_1` 回答下面的 NL2SQL 问题。\n问题：What are the ids of the students who do not own cats as pets?\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db j2_migration_a_spider_pets_1 --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-160",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_spider",
+    "source_executor": "api",
+    "source_case_sha256": "35eebabdfd99b719d54b56707e1e36692b282c4a1a605226dd1273cdb4607c82",
+    "local_paths_rebased": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "J6-012",
+  "workspace": "journey-6",
+  "title": "识别 JPEG 小票并计算金额",
+  "executor": "api",
+  "source": {
+    "benchmark": "MOI product journey"
+  },
+  "assets": [],
+  "oracles": [],
+  "fixtures": [
+    {
+      "path": "receipt.jpg",
+      "sha256": "74dfe28156f8fbb5b5956005a89c850be045b7b746d1dce00fd205872db244d4"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "receipt",
+      "delivery_kind": "answer",
+      "expected_checks": 2,
+      "turns": [
+        {
+          "phase": "total",
+          "prompt": "请读取附件小票，把两种商品的金额相加。只回复合计的数字，不要回复其他内容。",
+          "attachments": [
+            "receipt.jpg"
+          ],
+          "assertions": [
+            {
+              "type": "single_number",
+              "value": "34.5",
+              "rule": "小票合计金额正确"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-31",
+    "source_scope": "existing_base_173",
+    "family": "legacy_api",
+    "source_executor": "api",
+    "source_case_sha256": "c0ca103308802a89f06febcce8faecb4afbf86becb2b3f357813950a1a47941c",
+    "local_paths_rebased": 0
+  }
+}

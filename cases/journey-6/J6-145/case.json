@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "J6-145",
+  "workspace": "journey-6",
+  "title": "SROIE 22 · X51005705804",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "source": {
+    "benchmark": "SROIE2019",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "stable_index": 22,
+    "case_id": "X51005705804"
+  },
+  "assets": [],
+  "oracles": [],
+  "fixtures": [
+    {
+      "path": "receipt.pdf",
+      "sha256": "f5b73830734504c36805cabc52219f3161f250b2624716c0c660d806211213ff"
+    }
+  ],
+  "sroie": {
+    "stable_index": 22,
+    "source_case_id": "X51005705804",
+    "fields": [
+      "company",
+      "date",
+      "address",
+      "total"
+    ],
+    "golden": {
+      "company": "ASO ELECTRICAL TRADING SDN BHD",
+      "date": "04/12/2017",
+      "address": "NO 31G, JALAN SEPADU C 25/C, SECTION 25, TAMAN INDUSTRIES, AXIS 40400 SHAH ALAM, SELANGOR.",
+      "total": "99.00"
+    }
+  },
+  "sessions": [
+    {
+      "id": "extract",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "extract",
+          "prompt": "请从本消息附加的收据 PDF `X51005705804.pdf` 中提取四个字段：company、date、address、total。\n必须在 MOI 真实远程沙箱中使用工具实际读取和解析附件；可使用 PDF 技能或沙箱内的 PDF/OCR 工具。不得只根据文件名猜测，不得使用外部答案。\ncompany 是商户名称，date 是收据日期，address 是商户完整地址，total 是最终应付总额。字段值保持收据原文；确实无法辨认的字段填 null。\n最终只输出一个 JSON 对象，严格包含 company、date、address、total 四个键，不要 Markdown、代码围栏或解释。",
+          "attachments": [
+            "receipt.pdf"
+          ],
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-254",
+    "source_scope": "existing_base_173",
+    "family": "document_extraction",
+    "source_executor": "api",
+    "source_case_sha256": "5f7238968031866aad4d6f03bafd54915536b0f5fcb7851c7f26399abe2b7954",
+    "local_paths_rebased": 0
+  }
+}

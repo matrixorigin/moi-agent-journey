@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "J6-088",
+  "workspace": "journey-6",
+  "title": "Enron e15_campbell_mailboxes · easy",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "Enron Golden50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "e15_campbell_mailboxes",
+    "difficulty": "easy",
+    "database": "enron_eval"
+  },
+  "assets": [],
+  "oracles": [],
+  "enron": {
+    "question_id": "e15_campbell_mailboxes",
+    "question": "campbell-l员工目录中有多少个不同的非空邮箱文件夹？",
+    "difficulty": "easy",
+    "source_database": "enron_eval",
+    "database": "migration_b_enron_6db22006",
+    "golden_sql": "SELECT COUNT(DISTINCT TRIM(`mailbox`)) AS mailbox_count\nFROM `enron_email`\nWHERE `people` = 'campbell-l'\n  AND `mailbox` IS NOT NULL\n  AND TRIM(`mailbox`) <> ''",
+    "ordered": false
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `migration_b_enron_6db22006` 回答下面的 Enron NL2SQL 问题。\n问题：campbell-l员工目录中有多少个不同的非空邮箱文件夹？\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db migration_b_enron_6db22006 --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-197",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_enron",
+    "source_executor": "api",
+    "source_case_sha256": "c677671e543cc6402c52d90d27dec120dfce8247b0cfb419860604503b42388a",
+    "local_paths_rebased": 0
+  }
+}

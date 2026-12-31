@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "id": "J6-284",
+  "workspace": "journey-6",
+  "title": "SROIE extraction J2-423",
+  "executor": "api",
+  "timeout_seconds": 1200,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "SROIE2019",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "path": "moi-benchmark/document-extracting/datasets/SROIE2019/train/box/X51008114284.txt",
+    "case_id": "X51008114284",
+    "stable_index": null
+  },
+  "assets": [],
+  "oracles": [],
+  "fixtures": [
+    {
+      "path": "source.pdf",
+      "sha256": "17bafa9423a27df83b4994191bf865ef63012a42f10509db74686ccc9eac10e4"
+    }
+  ],
+  "extraction": {
+    "dataset": "sroie",
+    "source_case_id": "X51008114284",
+    "stable_index": null,
+    "fields": [
+      "company",
+      "date",
+      "address",
+      "total"
+    ],
+    "golden": {
+      "company": [
+        "MR. D.I.Y. (KUCHAI) SDN BHD"
+      ],
+      "date": [
+        "25-06-18"
+      ],
+      "address": [
+        "LOT 1851-A & 1851-B, JALAN KPB 6, KAWASAN PERINDUSTRIAN BALAKONG, 43300 SERI KEMBANGAN, SELANGOR"
+      ],
+      "total": [
+        "17.45"
+      ]
+    },
+    "evaluator": "moi-benchmark v1.3 with fail7 v1.6 evidenced normalization",
+    "scoring_eligible": true
+  },
+  "robustness_review": {
+    "status": "accepted_fail7_prompt_v4",
+    "quality_tier": "A_golden_corrected",
+    "quality_flags": {
+      "all_four_fields_present": true,
+      "date_parseable": true,
+      "box_nonempty": true,
+      "gold_company_in_box": true,
+      "gold_address_in_box": false,
+      "gold_total_in_box": true,
+      "box_text_columns_aligned": true
+    },
+    "golden_revision": {
+      "field": "address",
+      "old": [
+        "LOT 1851-A & 1851-B, JALAN KPB 6, KAWASAN PERINDUSTRIAN BALAKONG, KAWASAN PERINDUSTRIAN BALAKONG, 43300 SERI KEMBANGAN, SELANGOR"
+      ],
+      "new": [
+        "LOT 1851-A & 1851-B, JALAN KPB 6, KAWASAN PERINDUSTRIAN BALAKONG, 43300 SERI KEMBANGAN, SELANGOR"
+      ],
+      "reason": "source OCR contains the duplicated phrase once; remove annotation duplication only",
+      "evidence_path": "moi-benchmark/document-extracting/datasets/SROIE2019/train/box/X51008114284.txt"
+    },
+    "replacement_from_backup_id": null,
+    "prompt_revision": "prompt-v2-json-types",
+    "fail31_revision": {
+      "baseline_run_id": "j2-moi-benchmark-expansion100-20261229-batch-05-prompt-v2",
+      "primary_root_cause": "scorer_date_format",
+      "actions": [
+        "scoring_v16_date_formats"
+      ],
+      "golden_changed": false
+    },
+    "fail7_revision": {
+      "baseline_run_id": "j2-moi-benchmark-fail31-20261230-batch-01-prompt-v3",
+      "primary_root_cause": "post_gst_branch_leak_into_address",
+      "golden_changed": false,
+      "scorer_changed": false
+    }
+  },
+  "sessions": [
+    {
+      "id": "extract",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "extract",
+          "prompt": "请从本消息附加的票据 PDF `source.pdf` 中提取四个字段：company、date、address、total。\n必须在 MOI 真实远程沙箱中使用工具实际读取和解析附件；可使用 PDF 技能、图片检查或沙箱内的 OCR 工具。不得只根据文件名猜测，不得使用外部答案。\ncompany 是票据出具方/商户名称，不要返回客户、商场管理方或分店描述；以票据标题中的商户名称为准，去掉公司注册号和 GST 等标识。\naddress 是同一票据出具方的地址，按原文顺序合并多行，不要补入其他门店或外部地址。\ndate 是本次交易日期，归一化为 YYYY-MM-DD，不要使用打印时间、归档日期或其他单据日期。\ntotal 是本次交易最终应付总额，优先取 TOTAL/TOTAL SALES INCL GST/TOTAL AFTER ADJ INCL GST 等最终总额；不得使用 SUB-TOTAL、CASH、CHANGE、税额或抹零前金额。只返回数值，不包含币种符号。\n字段确实不存在或经视觉检查仍无法辨认时填 null，不要猜测。最终只输出一个 JSON 对象，严格包含 company、date、address、total 四个键，不要 Markdown、代码围栏或解释。\n类型约束：company、date、address、total 四个字段的非空值都必须是 JSON 字符串；所有字符串值必须加双引号，不得把 total 输出为未加引号的 JSON 数字。只有字段缺失或无法辨认时才使用 null。\n\n稳健性补充：\n- company 以票据顶部出具方/商户标题为主要范围：顶部只是品牌或分店标题、紧邻的出具方行明确给出法定公司名称时，取该法定名称；`OWNED BY`、licensee、注册所有人等权属说明不是出具方行，不得用其中的公司覆盖顶部商户标题。逐字核对标题，不按常见品牌或拼写猜测。\n- address 保留地址块中紧跟城市/州属、位于 GST/税号之前的门店编号或网点标识行。按原文保留拼写、分词和编号，不擅自纠字、补字或省略。\n\n- address 只合并公司/商户标题后的连续地址行，在首个 GST/税号行结束，税号行本身不属于地址。GST/税号行之后出现的括号门店或地区标记、TAX INVOICE 等内容不得并入地址；GST/税号行之前的门店编号或网点标识行必须保留。\n- 门店编号和其他标识中的数字必须逐字符核对，不得把数字替成形近字母。即使地名看起来有缺字、分词异常或是常见地名，也必须保留原文，不得合并、补字或纠正拼写。\n",
+          "attachments": [
+            "source.pdf"
+          ],
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-423",
+    "source_scope": "existing_expansion_100",
+    "family": "document_extraction",
+    "source_executor": "api",
+    "source_case_sha256": "01d3b8f572f6164eb15c277992fbc66e53fb27dc4143f8c0e4bb51db830aa98c",
+    "local_paths_rebased": 2
+  }
+}

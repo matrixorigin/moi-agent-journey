@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "J6-610",
+  "title": "Document parsing · 12测试跨页表的拼接.pdf",
+  "task_family": "document_parsing",
+  "executor": "api",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "半导体场景模拟数据",
+    "case_id": "47a16cb613a6",
+    "format": "pdf",
+    "source_file": "source/cases/47a16cb613a6/12测试跨页表的拼接.pdf",
+    "source_sha256": "6ec5e722c7f46fe102c41cb904d2cb9bbaf780b0165fb00f755e0eb9cb57558d",
+    "golden_file": "source/cases/47a16cb613a6/12测试跨页表的拼接.pdf.json",
+    "golden_sha256": "d6a50c9dc5e33a4a7eeb840c20a69f2002bdcf81008031d34bfde64bd6e56bee",
+    "golden_reviewed": true,
+    "manifest_path": "source/semiconductor-private-manifest.json",
+    "manifest_sha256": "cad3aa728a6151acd6be3d70dd873db1d97ba66e5a3846d4e7bc96d18c2b3c85",
+    "scorer": {
+      "repository": "matrixorigin/moi-parse-bench",
+      "commit": "06faf76112c998835f0f9ca174a5f2d311d559f2",
+      "package": "moi-parsing-benchmark",
+      "package_version": "1.0.0",
+      "contract": "semiconductor-private-score-v1"
+    }
+  },
+  "parsing": {
+    "page_count": 13,
+    "parser_page_count": 13
+  },
+  "acceptance": {
+    "expected_result": "Parse the actual source document and score the real output against the reviewed Golden using the pinned scorer; retain the per-dimension result.",
+    "null_policy": "Missing parser output, execution evidence, or scorer evidence is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-749",
+    "source_scope": "document_parsing_50",
+    "family": "document_parsing",
+    "source_executor": "document_parsing",
+    "source_case_sha256": "a863cabb934ca2bbe4fdce5e36ce03d0339ac9270e677853c63855b0268ffa68",
+    "local_paths_rebased": 0
+  }
+}

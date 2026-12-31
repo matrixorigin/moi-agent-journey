@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "id": "J6-003",
+  "workspace": "journey-6",
+  "title": "创建绑定 XLSX Skill 的智能体并生成高质量表格",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "source": {
+    "benchmark": "MOI product journey"
+  },
+  "assets": [],
+  "oracles": [],
+  "random_tokens": [
+    "agent_name",
+    "filename",
+    "content"
+  ],
+  "builder_names": [
+    "agent_name"
+  ],
+  "sessions": [
+    {
+      "id": "builder",
+      "delivery_kind": "agent",
+      "expected_checks": 8,
+      "turns": [
+        {
+          "phase": "propose",
+          "prompt": "请创建一个名为 {agent_name} 的智能体，专门生成 Excel 表格，请明确绑定 xlsx 技能（moi.agent.momo.skill.xlsx）。先展示候选，暂时不要确认创建。",
+          "action": {
+            "type": "commit_builder_with_resource",
+            "agent_name": "{agent_name}",
+            "resource_kind": "skills",
+            "resource_id": "moi.agent.momo.skill.xlsx"
+          }
+        }
+      ]
+    },
+    {
+      "id": "skill_agent",
+      "agent_from": "builder",
+      "delivery_kind": "file",
+      "expected_checks": 7,
+      "turns": [
+        {
+          "phase": "generate",
+          "prompt": "请生成并交付名为 {filename}.xlsx 的 Excel 工作簿，只保留一个名为 Sales Summary 的工作表。A1 写入“{content} 销售摘要”，合并并居中 A1:C1，标题加粗且字号至少 14 磅。第 2 行表头依次为 Region、Units、Revenue；第 3 行为 North、12、240；第 4 行为 South、7、140；第 5 行 A5 为 Total，B5 使用公式 =SUM(B3:B4)，C5 使用公式 =SUM(C3:C4)。表头加粗，冻结窗格为 A3，自动筛选范围为 A2:C4，A/B/C 列宽至少为 16/12/16。B3:B5 数字格式为 0，C3:C5 数字格式为 $#,##0；除标题外字号至少 10 磅。不要隐藏行列，不要使用缩小字体填充，确保文字不被截断。",
+          "action": {
+            "type": "deliver_xlsx_with_skill",
+            "skill_id": "moi.agent.momo.skill.xlsx",
+            "skill_path": "workspace",
+            "filename": "{filename}.xlsx",
+            "content": "{content} 销售摘要",
+            "quality": {
+              "sheet": "Sales Summary",
+              "title": "{content} 销售摘要",
+              "headers": [
+                "Region",
+                "Units",
+                "Revenue"
+              ],
+              "rows": [
+                [
+                  "North",
+                  12,
+                  240
+                ],
+                [
+                  "South",
+                  7,
+                  140
+                ]
+              ],
+              "total_label": "Total",
+              "merge": "A1:C1",
+              "freeze": "A3",
+              "filter": "A2:C4",
+              "min_widths": [
+                16,
+                12,
+                16
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-09",
+    "source_scope": "existing_base_173",
+    "family": "legacy_api",
+    "source_executor": "api",
+    "source_case_sha256": "2f687f318814236dda86f86781ff34b722e32550767c330d987e320134e84259",
+    "local_paths_rebased": 0
+  }
+}

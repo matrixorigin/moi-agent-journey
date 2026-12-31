@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "J6-131",
+  "workspace": "journey-6",
+  "title": "SROIE 08 · X51005442378",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "SROIE2019",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "stable_index": 8,
+    "case_id": "X51005442378"
+  },
+  "assets": [],
+  "oracles": [],
+  "fixtures": [
+    {
+      "path": "receipt.pdf",
+      "sha256": "b899cfbbe4650ebc84ae3417465e419430c1d76db1ff5819e1dd20a419939ffe"
+    }
+  ],
+  "sroie": {
+    "stable_index": 8,
+    "source_case_id": "X51005442378",
+    "fields": [
+      "company",
+      "date",
+      "address",
+      "total"
+    ],
+    "golden": {
+      "company": "PAGOH REST AND SERVICE AREA",
+      "date": "23/03/2018",
+      "address": "LOT R1, KWS REHAT & RAWAT PAGOH ARAH UTARA, SIMPANG AMPAT PAGOH, LEBUHRAYA UTARA SELATAN, 84600,PAGOH,JOHOR",
+      "total": "10.00"
+    }
+  },
+  "sessions": [
+    {
+      "id": "extract",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "extract",
+          "prompt": "请从本消息附加的收据 PDF `X51005442378.pdf` 中提取四个字段：company、date、address、total。\n必须在 MOI 真实远程沙箱中使用工具实际读取和解析附件；可使用 PDF 技能或沙箱内的 PDF/OCR 工具。不得只根据文件名猜测，不得使用外部答案。\ncompany 是商户名称，date 是收据日期，address 是商户完整地址，total 是最终应付总额。字段值保持收据原文；确实无法辨认的字段填 null。\n最终只输出一个 JSON 对象，严格包含 company、date、address、total 四个键，不要 Markdown、代码围栏或解释。",
+          "attachments": [
+            "receipt.pdf"
+          ],
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-240",
+    "source_scope": "existing_base_173",
+    "family": "document_extraction",
+    "source_executor": "api",
+    "source_case_sha256": "9f6f6cb4089901bcc206c0113efa449fa2b24c7fbfaa8c78a2f3200176678970",
+    "local_paths_rebased": 0
+  }
+}

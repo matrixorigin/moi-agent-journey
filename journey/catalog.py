@@ -68,7 +68,7 @@ def plan_suite(suite):
 
 
 def load_case(case_id):
-    if not re.fullmatch(r"J[1-5]-[0-9]{2,}", case_id):
+    if not re.fullmatch(r"J[1-6]-[0-9]{2,}", case_id):
         raise ValueError("invalid_case_id")
     case = json.loads((ROOT / "cases" / ("journey-" + case_id[1]) / case_id / "case.json").read_text())
     private_path = os.environ.get('MOI_PRIVATE_CASE_SPEC')

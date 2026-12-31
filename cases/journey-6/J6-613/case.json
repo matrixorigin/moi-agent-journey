@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "J6-613",
+  "title": "Document parsing · 135标题未识别.docx",
+  "task_family": "document_parsing",
+  "executor": "api",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "半导体场景模拟数据",
+    "case_id": "9e9df3521855",
+    "format": "docx",
+    "source_file": "source/cases/9e9df3521855/135标题未识别.docx",
+    "source_sha256": "515a221b4479c3e01e7f9085e730075b9b6cdb98590e87e76f4d82000b8364cd",
+    "golden_file": "source/cases/9e9df3521855/135标题未识别.docx.json",
+    "golden_sha256": "583aaa1fa0d048febf63a61ba66f19cde606315ce8318d1a46a0d360bf7f379c",
+    "golden_reviewed": true,
+    "manifest_path": "source/semiconductor-private-manifest.json",
+    "manifest_sha256": "cad3aa728a6151acd6be3d70dd873db1d97ba66e5a3846d4e7bc96d18c2b3c85",
+    "scorer": {
+      "repository": "matrixorigin/moi-parse-bench",
+      "commit": "06faf76112c998835f0f9ca174a5f2d311d559f2",
+      "package": "moi-parsing-benchmark",
+      "package_version": "1.0.0",
+      "contract": "semiconductor-private-score-v1"
+    }
+  },
+  "parsing": {
+    "page_count": 9,
+    "parser_page_count": 9
+  },
+  "acceptance": {
+    "expected_result": "Parse the actual source document and score the real output against the reviewed Golden using the pinned scorer; retain the per-dimension result.",
+    "null_policy": "Missing parser output, execution evidence, or scorer evidence is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-752",
+    "source_scope": "document_parsing_50",
+    "family": "document_parsing",
+    "source_executor": "document_parsing",
+    "source_case_sha256": "bff6acba1f9a46bf229d6ffe5890745cd645b83d4fbd0dd8edbbed4e145119e0",
+    "local_paths_rebased": 0
+  }
+}

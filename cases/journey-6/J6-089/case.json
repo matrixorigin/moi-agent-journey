@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "J6-089",
+  "workspace": "journey-6",
+  "title": "Enron e16_max_mail_count · easy",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "Enron Golden50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "e16_max_mail_count",
+    "difficulty": "easy",
+    "database": "enron_eval"
+  },
+  "assets": [],
+  "oracles": [],
+  "enron": {
+    "question_id": "e16_max_mail_count",
+    "question": "将所有员工目录合并后，单个mailbox名称保存的不同邮件ID数量最大是多少？只返回最大数量。",
+    "difficulty": "easy",
+    "source_database": "enron_eval",
+    "database": "migration_b_enron_6db22006",
+    "golden_sql": "SELECT MAX(email_count) AS max_email_count\nFROM (\n  SELECT TRIM(`mailbox`) AS mailbox, COUNT(DISTINCT `id`) AS email_count\n  FROM `enron_email`\n  WHERE `mailbox` IS NOT NULL AND TRIM(`mailbox`) <> ''\n  GROUP BY TRIM(`mailbox`)\n) AS mailbox_counts",
+    "ordered": false
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `migration_b_enron_6db22006` 回答下面的 Enron NL2SQL 问题。\n问题：将所有员工目录合并后，单个mailbox名称保存的不同邮件ID数量最大是多少？只返回最大数量。\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db migration_b_enron_6db22006 --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-198",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_enron",
+    "source_executor": "api",
+    "source_case_sha256": "fd574d9908afa38fde3b4d181fbfa1b60591a1c723075b6ae4fd895dbc774d08",
+    "local_paths_rebased": 0
+  }
+}

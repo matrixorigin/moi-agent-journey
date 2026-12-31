@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "id": "J6-006",
+  "workspace": "journey-6",
+  "title": "创建绑定 PPTX Skill 的智能体并生成高质量演示文稿",
+  "executor": "api",
+  "timeout_seconds": 900,
+  "source": {
+    "benchmark": "MOI product journey"
+  },
+  "assets": [],
+  "oracles": [],
+  "random_tokens": [
+    "agent_name",
+    "filename",
+    "content"
+  ],
+  "builder_names": [
+    "agent_name"
+  ],
+  "sessions": [
+    {
+      "id": "builder",
+      "delivery_kind": "agent",
+      "expected_checks": 8,
+      "turns": [
+        {
+          "phase": "propose",
+          "prompt": "请创建一个名为 {agent_name} 的智能体，专门生成 PowerPoint 演示文稿，请明确绑定 pptx 技能（moi.agent.momo.skill.pptx）。先展示候选，暂时不要确认创建。",
+          "action": {
+            "type": "commit_builder_with_resource",
+            "agent_name": "{agent_name}",
+            "resource_kind": "skills",
+            "resource_id": "moi.agent.momo.skill.pptx"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pptx_agent",
+      "agent_from": "builder",
+      "delivery_kind": "file",
+      "expected_checks": 7,
+      "turns": [
+        {
+          "phase": "generate",
+          "prompt": "请生成并交付名为 {filename}.pptx 的四页项目发布演示文稿。第 1 页标题为“{content} 项目发布汇报”，副标题为“Web 与移动端发布计划”，标题居中；第 2 页标题为“目标与范围”，用三个项目符号分别写“覆盖 Web 与移动端”“不包含数据迁移”“2027-01-20 正式发布”；第 3 页标题为“里程碑”，插入三行三列表格，表头为“阶段、日期、交付物”，两行数据依次为“开发完成、2027-01-10、功能测试版本”和“验收发布、2027-01-20、正式发布版本”；第 4 页标题为“风险与下一步”，用两个项目符号分别写“搜索服务配额不足时提前申请扩容。”和“1 月 15 日前完成验收反馈。”。各页标题字号至少 28 磅，正文至少 18 磅，表格至少 14 磅。所有对象必须在幻灯片边界内，文本框不得重叠或溢出，长文本应自动换行，避免一页堆叠过多内容。优先使用当前环境已有的 python-pptx（from pptx import Presentation）；不要安装新依赖，也不要改用 pptxgenjs。",
+          "action": {
+            "type": "deliver_ooxml_with_skill",
+            "kind": "pptx",
+            "skill_id": "moi.agent.momo.skill.pptx",
+            "skill_path": "workspace",
+            "filename": "{filename}.pptx",
+            "content": "{content}",
+            "quality": {
+              "titles": [
+                "{content} 项目发布汇报",
+                "目标与范围",
+                "里程碑",
+                "风险与下一步"
+              ],
+              "required_paragraphs": [
+                [
+                  "{content} 项目发布汇报",
+                  "Web 与移动端发布计划"
+                ],
+                [
+                  "目标与范围",
+                  "覆盖 Web 与移动端",
+                  "不包含数据迁移",
+                  "2027-01-20 正式发布"
+                ],
+                [
+                  "里程碑"
+                ],
+                [
+                  "风险与下一步",
+                  "搜索服务配额不足时提前申请扩容。",
+                  "1 月 15 日前完成验收反馈。"
+                ]
+              ],
+              "milestones": [
+                [
+                  "阶段",
+                  "日期",
+                  "交付物"
+                ],
+                [
+                  "开发完成",
+                  "2027-01-10",
+                  "功能测试版本"
+                ],
+                [
+                  "验收发布",
+                  "2027-01-20",
+                  "正式发布版本"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-19",
+    "source_scope": "existing_base_173",
+    "family": "legacy_api",
+    "source_executor": "api",
+    "source_case_sha256": "4f1bf1e36d5bd8897749b7bc5051ee6c0e0d71aab0688cc44a50fb4f42883fec",
+    "local_paths_rebased": 0
+  }
+}

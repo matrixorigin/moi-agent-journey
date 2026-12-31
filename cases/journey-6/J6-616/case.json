@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "J6-616",
+  "title": "Document parsing · 15unmerge合并单元格.docx",
+  "task_family": "document_parsing",
+  "executor": "api",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "半导体场景模拟数据",
+    "case_id": "e0947abdee8c",
+    "format": "docx",
+    "source_file": "source/cases/e0947abdee8c/15unmerge合并单元格.docx",
+    "source_sha256": "e872a58a8c62a39953f425801771a14082f90c5df86c5df31cc2d7dd7ac21bb2",
+    "golden_file": "source/cases/e0947abdee8c/15unmerge合并单元格.docx.json",
+    "golden_sha256": "a4a92be54deb26296ed248eb5aa6df7d6e6f94326fb433ca2319d1fdc668fd81",
+    "golden_reviewed": true,
+    "manifest_path": "source/semiconductor-private-manifest.json",
+    "manifest_sha256": "cad3aa728a6151acd6be3d70dd873db1d97ba66e5a3846d4e7bc96d18c2b3c85",
+    "scorer": {
+      "repository": "matrixorigin/moi-parse-bench",
+      "commit": "06faf76112c998835f0f9ca174a5f2d311d559f2",
+      "package": "moi-parsing-benchmark",
+      "package_version": "1.0.0",
+      "contract": "semiconductor-private-score-v1"
+    }
+  },
+  "parsing": {
+    "page_count": 7,
+    "parser_page_count": 7
+  },
+  "acceptance": {
+    "expected_result": "Parse the actual source document and score the real output against the reviewed Golden using the pinned scorer; retain the per-dimension result.",
+    "null_policy": "Missing parser output, execution evidence, or scorer evidence is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-755",
+    "source_scope": "document_parsing_50",
+    "family": "document_parsing",
+    "source_executor": "document_parsing",
+    "source_case_sha256": "1be3ae906e649b91ad8abb2b9d33bfc8b5ff1ed6d20590542981baf0769fdc6b",
+    "local_paths_rebased": 0
+  }
+}

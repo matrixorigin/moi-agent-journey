@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "J6-617",
+  "title": "Document parsing · 162块级公式数错误.pptx",
+  "task_family": "document_parsing",
+  "executor": "api",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "半导体场景模拟数据",
+    "case_id": "0a5e2a427079",
+    "format": "pptx",
+    "source_file": "source/cases/0a5e2a427079/162块级公式数错误.pptx",
+    "source_sha256": "e72dc3ea5992a027957ac952aeefc99c2022f1de05c89831bd90186268e9765f",
+    "golden_file": "source/cases/0a5e2a427079/162块级公式数错误.pptx.json",
+    "golden_sha256": "bf3c35b7bcd1b54ed9e1b571c5b3e8444362825672cbf48ee2e598ab90a0cde5",
+    "golden_reviewed": true,
+    "manifest_path": "source/semiconductor-private-manifest.json",
+    "manifest_sha256": "cad3aa728a6151acd6be3d70dd873db1d97ba66e5a3846d4e7bc96d18c2b3c85",
+    "scorer": {
+      "repository": "matrixorigin/moi-parse-bench",
+      "commit": "06faf76112c998835f0f9ca174a5f2d311d559f2",
+      "package": "moi-parsing-benchmark",
+      "package_version": "1.0.0",
+      "contract": "semiconductor-private-score-v1"
+    }
+  },
+  "parsing": {
+    "page_count": 1,
+    "parser_page_count": 1
+  },
+  "acceptance": {
+    "expected_result": "Parse the actual source document and score the real output against the reviewed Golden using the pinned scorer; retain the per-dimension result.",
+    "null_policy": "Missing parser output, execution evidence, or scorer evidence is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-756",
+    "source_scope": "document_parsing_50",
+    "family": "document_parsing",
+    "source_executor": "document_parsing",
+    "source_case_sha256": "306c192278b495006e6b28e28d0a67dca2919006c10007e48e6a8aa5207206e3",
+    "local_paths_rebased": 0
+  }
+}

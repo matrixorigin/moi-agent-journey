@@ -1,0 +1,40 @@
+{
+  "status": "APPLIED",
+  "case_count": 755,
+  "family_counts": {
+    "legacy_api": 23,
+    "nl2sql_spider": 50,
+    "nl2sql_enron": 53,
+    "document_extraction": 379,
+    "knowledge_base_qa": 200,
+    "document_parsing": 50
+  },
+  "baseline_outcome_counts": {
+    "FAIL": 91,
+    "PASS": 658,
+    "QUARANTINED": 2,
+    "UNCERTAIN": 4
+  },
+  "batch_count": 16,
+  "total_file_bytes": 136552866,
+  "source_cases_with_explicit_final_override": [
+    "J2-153",
+    "J2-173",
+    "J2-210",
+    "J2-220",
+    "J2-230",
+    "J2-238",
+    "J2-387",
+    "J2-440",
+    "J2-442",
+    "J2-445",
+    "J2-451",
+    "J2-484",
+    "J2-501",
+    "J2-520",
+    "J2-847",
+    "J2-861",
+    "J2-892"
+  ],
+  "manifest": "/Users/wyccc/Library/Application Support/astra-desktop/workspaces/score/moi-agent-journey-j6/cases/journey-6/suite.json"
+}

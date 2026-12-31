@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "J6-518",
+  "title": "Memoria low-confidence-governance · lcg-formal-018-clear-retain",
+  "task_family": "memoria",
+  "executor": "knowledge",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "low-confidence-governance",
+    "case_id": "lcg-formal-018-clear-retain",
+    "case_sha256": "11eaf4d3942ae46ff842dc3d0216c7a80749b8050f94d776ab9f58d5d340d1b9",
+    "dataset_path": "source/low-confidence-governance/low-confidence-governance-formal-v1.jsonl",
+    "dataset_sha256": "4adc22ffd5d44e2d950dfa0cc148b578992e88958c1b05f6f28231db98f945c1",
+    "schema_path": "source/low-confidence-governance/low-confidence-governance-formal-v1.schema.json",
+    "schema_sha256": "14de9adb0536c5b40bdd114d79caf62e228f536eeaff1a922bba71242cafc66a",
+    "runner_path": "runner/run_low_confidence_governance_formal.py",
+    "runner_sha256": "7a0177b099688b5eeeb48d1e81d90248126aba5554ecfc09a63e5a0a75cfcf43"
+  },
+  "memoria": {
+    "suite": "low-confidence-governance-formal-v1",
+    "category": "clear_retain",
+    "subtype": "well_above_threshold",
+    "tags": [
+      "retain",
+      "t4",
+      "negative-control"
+    ],
+    "operations_count": 6,
+    "assertions_count": 8
+  },
+  "acceptance": {
+    "contract": "original-formal-runner-v1",
+    "expected_result": "All source-defined operations and assertions must pass; product failures never rewrite the source expectations.",
+    "null_policy": "Missing execution evidence or unavailable scoring is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-657",
+    "source_scope": "prior_memoria_200",
+    "family": "knowledge_base_qa",
+    "source_executor": "memoria_feature",
+    "source_case_sha256": "88d822af22c9834c7696b4df6899da86be9e9598610653020e37eca109684655",
+    "local_paths_rebased": 0
+  }
+}

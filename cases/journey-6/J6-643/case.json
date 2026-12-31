@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "J6-643",
+  "title": "Document parsing · 93大的流程图别切成多个小图片.pdf",
+  "task_family": "document_parsing",
+  "executor": "api",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "半导体场景模拟数据",
+    "case_id": "a074b020027c",
+    "format": "pdf",
+    "source_file": "source/cases/a074b020027c/93大的流程图别切成多个小图片.pdf",
+    "source_sha256": "6b36bd45dcc5014d28313aae9c4aa93294d1332c76c0f9b50a66f90f65b91170",
+    "golden_file": "source/cases/a074b020027c/93大的流程图别切成多个小图片.pdf.json",
+    "golden_sha256": "05ddaf80d4640e5df43c4b6324c6262204c28c21927bd3581cae2f970e35c243",
+    "golden_reviewed": true,
+    "manifest_path": "source/semiconductor-private-manifest.json",
+    "manifest_sha256": "cad3aa728a6151acd6be3d70dd873db1d97ba66e5a3846d4e7bc96d18c2b3c85",
+    "scorer": {
+      "repository": "matrixorigin/moi-parse-bench",
+      "commit": "06faf76112c998835f0f9ca174a5f2d311d559f2",
+      "package": "moi-parsing-benchmark",
+      "package_version": "1.0.0",
+      "contract": "semiconductor-private-score-v1"
+    }
+  },
+  "parsing": {
+    "page_count": 1,
+    "parser_page_count": 1
+  },
+  "acceptance": {
+    "expected_result": "Parse the actual source document and score the real output against the reviewed Golden using the pinned scorer; retain the per-dimension result.",
+    "null_policy": "Missing parser output, execution evidence, or scorer evidence is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-782",
+    "source_scope": "document_parsing_50",
+    "family": "document_parsing",
+    "source_executor": "document_parsing",
+    "source_case_sha256": "f994c75b712eefa98d54039abc5b657b7deedbe8343a1ad842fc6b7d136393bc",
+    "local_paths_rebased": 0
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "J6-603",
+  "title": "Document parsing · 08页眉下的图片被识别为表格的一部分.doc",
+  "task_family": "document_parsing",
+  "executor": "api",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "半导体场景模拟数据",
+    "case_id": "e4e8ed278023",
+    "format": "doc",
+    "source_file": "source/cases/e4e8ed278023/08页眉下的图片被识别为表格的一部分.doc",
+    "source_sha256": "5dea22a9172cd8e4776c082aee2cf3a75513e2d40081b03849091bd602d4b0b7",
+    "golden_file": "source/cases/e4e8ed278023/08页眉下的图片被识别为表格的一部分.doc.json",
+    "golden_sha256": "096847ddf5e55c2ca8a8969236912782d07fb805752aa7abfa8c8f794f9f3904",
+    "golden_reviewed": true,
+    "manifest_path": "source/semiconductor-private-manifest.json",
+    "manifest_sha256": "cad3aa728a6151acd6be3d70dd873db1d97ba66e5a3846d4e7bc96d18c2b3c85",
+    "scorer": {
+      "repository": "matrixorigin/moi-parse-bench",
+      "commit": "06faf76112c998835f0f9ca174a5f2d311d559f2",
+      "package": "moi-parsing-benchmark",
+      "package_version": "1.0.0",
+      "contract": "semiconductor-private-score-v1"
+    }
+  },
+  "parsing": {
+    "page_count": 5,
+    "parser_page_count": 5
+  },
+  "acceptance": {
+    "expected_result": "Parse the actual source document and score the real output against the reviewed Golden using the pinned scorer; retain the per-dimension result.",
+    "null_policy": "Missing parser output, execution evidence, or scorer evidence is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-742",
+    "source_scope": "document_parsing_50",
+    "family": "document_parsing",
+    "source_executor": "document_parsing",
+    "source_case_sha256": "8e56094b8bab6d25e36c78eca90cb68a7ad6c15c78eec30543f21704d23e6889",
+    "local_paths_rebased": 0
+  }
+}

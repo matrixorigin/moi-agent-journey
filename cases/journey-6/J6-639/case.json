@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "J6-639",
+  "title": "Document parsing · 83文字识别错误.docx",
+  "task_family": "document_parsing",
+  "executor": "api",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "半导体场景模拟数据",
+    "case_id": "4e37b266b997",
+    "format": "docx",
+    "source_file": "source/cases/4e37b266b997/83文字识别错误.docx",
+    "source_sha256": "9a8a0ef637e3a901d44aee00da15a42ef2bb1b3228c63fa0c4485a3d142797ec",
+    "golden_file": "source/cases/4e37b266b997/83文字识别错误.docx.json",
+    "golden_sha256": "95563f88a21f0bb5808c5f6a40f7fe563dca61bd6e25bbbf2e907c0cb5509f97",
+    "golden_reviewed": true,
+    "manifest_path": "source/semiconductor-private-manifest.json",
+    "manifest_sha256": "cad3aa728a6151acd6be3d70dd873db1d97ba66e5a3846d4e7bc96d18c2b3c85",
+    "scorer": {
+      "repository": "matrixorigin/moi-parse-bench",
+      "commit": "06faf76112c998835f0f9ca174a5f2d311d559f2",
+      "package": "moi-parsing-benchmark",
+      "package_version": "1.0.0",
+      "contract": "semiconductor-private-score-v1"
+    }
+  },
+  "parsing": {
+    "page_count": 1,
+    "parser_page_count": 1
+  },
+  "acceptance": {
+    "expected_result": "Parse the actual source document and score the real output against the reviewed Golden using the pinned scorer; retain the per-dimension result.",
+    "null_policy": "Missing parser output, execution evidence, or scorer evidence is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-778",
+    "source_scope": "document_parsing_50",
+    "family": "document_parsing",
+    "source_executor": "document_parsing",
+    "source_case_sha256": "c7a89bea729ff73f1d7682876485d42ed9a70b7f4226d090c0504fd3056728ab",
+    "local_paths_rebased": 0
+  }
+}

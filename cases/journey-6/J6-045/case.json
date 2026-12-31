@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "J6-045",
+  "workspace": "journey-6",
+  "title": "Spider mix50_034 · pets_1 · medium",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "source": {
+    "benchmark": "Spider Mix50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "mix50_034",
+    "difficulty": "medium",
+    "database": "pets_1"
+  },
+  "assets": [],
+  "oracles": [],
+  "spidermix": {
+    "question_id": "mix50_034",
+    "question": "Find the average and maximum age for each type of pet.",
+    "difficulty": "medium",
+    "source_database": "pets_1",
+    "database": "j2_migration_a_spider_pets_1",
+    "golden_sql": "SELECT avg(pet_age) ,  max(pet_age) ,  pettype FROM pets GROUP BY pettype",
+    "ordered": false
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `j2_migration_a_spider_pets_1` 回答下面的 NL2SQL 问题。\n问题：Find the average and maximum age for each type of pet.\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db j2_migration_a_spider_pets_1 --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-154",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_spider",
+    "source_executor": "api",
+    "source_case_sha256": "0b9b55286be048a8529dd0235f1e5553986309e1568e01b676c7de3c1d98eecc",
+    "local_paths_rebased": 0
+  }
+}

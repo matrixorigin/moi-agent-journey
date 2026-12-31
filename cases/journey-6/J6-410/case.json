@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "J6-410",
+  "title": "Memoria snapshot-rollback · sr-formal-010-single-delete",
+  "task_family": "memoria",
+  "executor": "knowledge",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "snapshot-rollback",
+    "case_id": "sr-formal-010-single-delete",
+    "case_sha256": "389311aa1b11ece9d9756aecb05c2039f451cb51dd555ed47411d6130f9fa597",
+    "dataset_path": "source/snapshot-rollback/snapshot-rollback-formal-v1.jsonl",
+    "dataset_sha256": "be11f4e1355564eb56fc2e8586de2b937f795a84bd2aee419b8642e9a50677d9",
+    "schema_path": "source/snapshot-rollback/snapshot-rollback-formal-v1.schema.json",
+    "schema_sha256": "9c5dfc0ec75d18c914feff878bcdd6b841fc595001826744fe9633f428239c8d",
+    "runner_path": "runner/run_snapshot_rollback_smoke.py",
+    "runner_sha256": "0a1674f2ec918604ca40ba9febcbd24231dd1f056ddacfaaf7377ed40e0dda38"
+  },
+  "memoria": {
+    "suite": "snapshot-rollback-formal-v1",
+    "category": "single_operation",
+    "subtype": null,
+    "tags": [
+      "single-operation",
+      "delete",
+      "retrieval"
+    ],
+    "operations_count": 9,
+    "assertions_count": 9
+  },
+  "acceptance": {
+    "contract": "original-formal-runner-v1",
+    "expected_result": "All source-defined operations and assertions must pass; product failures never rewrite the source expectations.",
+    "null_policy": "Missing execution evidence or unavailable scoring is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-549",
+    "source_scope": "prior_memoria_200",
+    "family": "knowledge_base_qa",
+    "source_executor": "memoria_feature",
+    "source_case_sha256": "438c330c6f76edb90d6aaf0df514de8b668a8f480c6637a843a718250cb2094d",
+    "local_paths_rebased": 0
+  }
+}

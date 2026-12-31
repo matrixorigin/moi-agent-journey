@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "J6-121",
+  "workspace": "journey-6",
+  "title": "Enron h08_campbell_allen_shared_recipients · hard",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "Enron Golden50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "h08_campbell_allen_shared_recipients",
+    "difficulty": "hard",
+    "database": "enron_eval"
+  },
+  "assets": [],
+  "oracles": [],
+  "enron": {
+    "question_id": "h08_campbell_allen_shared_recipients",
+    "question": "Larry Campbell和Phillip Allen都给哪些邮箱发过邮件？分别发了多少封？结果按两人邮件数之和降序、邮箱地址升序排列。",
+    "difficulty": "hard",
+    "source_database": "enron_eval",
+    "database": "migration_c_enron_aa94705e",
+    "golden_sql": "WITH recipient_counts AS (\n  SELECT\n    LOWER(TRIM(t.`to`)) AS recipient,\n    COUNT(DISTINCT CASE\n      WHEN LOWER(TRIM(i.`from`)) = 'larry.campbell@enron.com' THEN i.`id`\n    END) AS larry_email_count,\n    COUNT(DISTINCT CASE\n      WHEN LOWER(TRIM(i.`from`)) = 'phillip.allen@enron.com' THEN i.`id`\n    END) AS phillip_email_count\n  FROM `enron_emailinfo` AS i\n  JOIN `enron_emailto` AS t ON t.`id` = i.`id`\n  WHERE LOWER(TRIM(i.`from`)) IN (\n    'larry.campbell@enron.com',\n    'phillip.allen@enron.com'\n  )\n    AND t.`to` IS NOT NULL AND TRIM(t.`to`) <> ''\n  GROUP BY LOWER(TRIM(t.`to`))\n)\nSELECT recipient, larry_email_count, phillip_email_count\nFROM recipient_counts\nWHERE larry_email_count > 0 AND phillip_email_count > 0\nORDER BY (larry_email_count + phillip_email_count) DESC, recipient ASC",
+    "ordered": true
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `migration_c_enron_aa94705e` 回答下面的 Enron NL2SQL 问题。\n问题：Larry Campbell和Phillip Allen都给哪些邮箱发过邮件？分别发了多少封？结果按两人邮件数之和降序、邮箱地址升序排列。\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db migration_c_enron_aa94705e --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。\n尽量一次查看相关表结构，复用本轮已取得的元数据。执行成功后复用实际结果，避免重复查询。如遇分页请完整获取所有页并保持结果顺序，不得截断。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-230",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_enron",
+    "source_executor": "api",
+    "source_case_sha256": "889a78d55f1e1ebbfd6b9a8e0f9f7f4bc8a8f2b4481d5fefe6f0ece7e58b0863",
+    "local_paths_rebased": 0
+  }
+}

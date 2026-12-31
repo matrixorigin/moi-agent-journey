@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "J6-097",
+  "workspace": "journey-6",
+  "title": "Enron m04_employee_source_folders · medium",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "Enron Golden50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "m04_employee_source_folders",
+    "difficulty": "medium",
+    "database": "enron_eval"
+  },
+  "assets": [],
+  "oracles": [],
+  "enron": {
+    "question_id": "m04_employee_source_folders",
+    "question": "每个非空来源员工标识xorigin关联了多少个不同的非空原始Lotus Notes文件夹描述xfolder？列出xorigin和文件夹数量，先按数量降序、再按xorigin升序排列。",
+    "difficulty": "medium",
+    "source_database": "enron_eval",
+    "database": "migration_b_enron_6db22006",
+    "golden_sql": "SELECT TRIM(`xorigin`) AS xorigin,\n       COUNT(DISTINCT TRIM(`xfolder`)) AS folder_count\nFROM `enron_source`\nWHERE `xorigin` IS NOT NULL AND TRIM(`xorigin`) <> ''\n  AND `xfolder` IS NOT NULL AND TRIM(`xfolder`) <> ''\nGROUP BY TRIM(`xorigin`)\nORDER BY folder_count DESC, xorigin ASC",
+    "ordered": true
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `migration_b_enron_6db22006` 回答下面的 Enron NL2SQL 问题。\n问题：每个非空来源员工标识xorigin关联了多少个不同的非空原始Lotus Notes文件夹描述xfolder？列出xorigin和文件夹数量，先按数量降序、再按xorigin升序排列。\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db migration_b_enron_6db22006 --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-206",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_enron",
+    "source_executor": "api",
+    "source_case_sha256": "23a51fdc476e62af8679795f987e5157b8f1212edc6b96566bf43804074a2853",
+    "local_paths_rebased": 0
+  }
+}

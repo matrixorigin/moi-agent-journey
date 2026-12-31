@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "J6-537",
+  "title": "Memoria low-confidence-governance · lcg-formal-037-mixed-batch",
+  "task_family": "memoria",
+  "executor": "knowledge",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "low-confidence-governance",
+    "case_id": "lcg-formal-037-mixed-batch",
+    "case_sha256": "9950dcde6d3330a3a782acb46dfa3418dcae1f5ee1b2516d690dd661ca12dc47",
+    "dataset_path": "source/low-confidence-governance/low-confidence-governance-formal-v1.jsonl",
+    "dataset_sha256": "4adc22ffd5d44e2d950dfa0cc148b578992e88958c1b05f6f28231db98f945c1",
+    "schema_path": "source/low-confidence-governance/low-confidence-governance-formal-v1.schema.json",
+    "schema_sha256": "14de9adb0536c5b40bdd114d79caf62e228f536eeaff1a922bba71242cafc66a",
+    "runner_path": "runner/run_low_confidence_governance_formal.py",
+    "runner_sha256": "7a0177b099688b5eeeb48d1e81d90248126aba5554ecfc09a63e5a0a75cfcf43"
+  },
+  "memoria": {
+    "suite": "low-confidence-governance-formal-v1",
+    "category": "mixed_batch",
+    "subtype": "two_delete_three_retain",
+    "tags": [
+      "mixed-batch",
+      "count-accuracy",
+      "selective-delete"
+    ],
+    "operations_count": 18,
+    "assertions_count": 20
+  },
+  "acceptance": {
+    "contract": "original-formal-runner-v1",
+    "expected_result": "All source-defined operations and assertions must pass; product failures never rewrite the source expectations.",
+    "null_policy": "Missing execution evidence or unavailable scoring is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-676",
+    "source_scope": "prior_memoria_200",
+    "family": "knowledge_base_qa",
+    "source_executor": "memoria_feature",
+    "source_case_sha256": "c8958bb473e11e1af5707859cc76a85ea3de838946f663b66889e3f15a515ef7",
+    "local_paths_rebased": 0
+  }
+}
