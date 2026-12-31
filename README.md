@@ -15,6 +15,7 @@
 | journey-3 | Knowledge Base Tasks | 117 个知识库 Q&A 用例，2 个 runner 各最多 10 并发 | 20 |
 | journey-4 | — | 空 | 3 |
 | journey-5 | Feishu Bidirectional End-to-End Tasks | 10 个飞书真实成员双向用例 | 1 |
+| journey-6 | Isolated Benchmark Registry | PR #71 引入的 755 个综合基准用例，16 批；`import_only`，通用执行未启用 | 1 |
 
 GitHub 手动运行的工作区下拉选项和运行分组显示为 `journey-1 (Complex Long-Horizon Tasks)`、`journey-2 (Basic Functional End-to-End Tasks)`；命令行仍可使用 `journey-1`、`journey-2` 工作区 ID。
 
@@ -27,6 +28,32 @@ SSE 在任务结束前关闭时，记录 `stream_interruptions`，在原 QA 预�
 报告的 `failure_categories` 区分 QA 服务、智能体运行时、对话传输、评分服务、验收器、取证发布流程和框架自身错误。它是故障记录的归因，不改变任务完成与质量判定。分组进度显示当前阶段和失败阶段；详细业务日志仍留在 QA。HTTP 失败在独立错误记录中保留白名单 trace 头，便于与 UC、模型网关等服务日志对应。
 
 Journey-3 保存 `pipeline.stages` 的退出码和超时状态，以便定位落库或发布失败。阶段原始日志只在 runner 内使用。普通取消后仍尝试汇总已落库的结果，报告会标出缺失题目。
+
+### Journey-6：隔离综合基准用例库（随 PR #71 引入）
+
+Journey-6 由 [PR #71](https://github.com/matrixorigin/moi-agent-journey/pull/71) 引入，用于集中保存已评审的 755 个综合基准用例，对应 [Issue #70](https://github.com/matrixorigin/moi-agent-journey/issues/70)。原 J2 ID 按数字顺序映射为 `J6-001`～`J6-755`，逐题映射、来源包、源 Case 哈希、原始执行器和基线结果记录在 `cases/journey-6/suite.json`，使用说明见同目录的 `README.md`。
+
+| 能力分类 | 用例数 |
+|---|---:|
+| 文档提取 | 379 |
+| 知识库问答 / Memoria | 200 |
+| Spider NL2SQL | 50 |
+| Enron NL2SQL | 53 |
+| 文档解析 | 50 |
+| Legacy / API | 23 |
+| **合计** | **755** |
+
+用例分为 16 批，前 15 批各 50 题，最后一批 5 题。历史合并基线为 658 PASS、91 FAIL、4 UNCERTAIN、2 QUARANTINED；这不是一次新的 755 题全量执行。文档解析保留连续评分，并以 `weighted_score * 100 >= 60` 派生二元 PASS。
+
+Journey-6 的状态为 `import_only`，根目录 `suites.json` 中其通用 `cases` 列表保持为空，不计入通用工作流并发和成功率分母。生产仍只允许 Journey-3，J1～J5 的既有用例不变。`memoria_feature` 和 `document_parsing` 等源执行器保存在 `journey6.source_executor`；在专用执行与评分适配器接入并明确启用 QA 批次前，不将 755 题加入通用执行套件。
+
+PR #71 合并后，可在仓库根目录运行以下离线校验：
+
+```bash
+python3 tools/validate_journey6.py
+python3 -m unittest tests.test_journey6_catalog tests.test_catalog_timeouts
+python3 -m journey.catalog plan journey-6
+```
 
 ### Journey-3：知识库任务
 
