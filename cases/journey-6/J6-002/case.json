@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "J6-002",
+  "workspace": "journey-6",
+  "title": "读取上传表格并计算金额",
+  "executor": "api",
+  "source": {
+    "benchmark": "MOI product journey"
+  },
+  "assets": [],
+  "oracles": [],
+  "fixtures": [
+    {
+      "path": "sales.csv",
+      "sha256": "4724d4efb141dd396777b4283aca8452738179683f3efbcdf9c8bc3900e1f4fd"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "file",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "calculate",
+          "prompt": "请读取附件表格，计算所有行的数量乘单价之和。请只用阿拉伯数字回答总金额，不要输出其他数字。",
+          "attachments": [
+            "sales.csv"
+          ],
+          "assertions": [
+            {
+              "type": "single_number",
+              "value": "41",
+              "rule": "表格总金额正确"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-06",
+    "source_scope": "existing_base_173",
+    "family": "legacy_api",
+    "source_executor": "api",
+    "source_case_sha256": "84da3ba22570e8da66223e8aaf8a7da548941f5976ebd92db3e5c3c249209c20",
+    "local_paths_rebased": 0
+  }
+}

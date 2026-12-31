@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "J6-679",
+  "workspace": "journey-6",
+  "title": "VRDU extraction J2-818",
+  "executor": "api",
+  "timeout_seconds": 900,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "VRDU Registration",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "path": "moi-benchmark/document-extracting/datasets/VRDU/registration-form/main/dataset.jsonl",
+    "case_id": "20100720_Daniel J. Edelman, Inc._Dolezal, Ashley_Short-Form",
+    "stable_index": null
+  },
+  "assets": [],
+  "oracles": [],
+  "fixtures": [
+    {
+      "path": "source.pdf",
+      "sha256": "d55a22b685fc7e28c2072daf6dea4d7876464fd1bc15d957ea366f00105a45f3"
+    }
+  ],
+  "extraction": {
+    "dataset": "vrdu",
+    "source_case_id": "20100720_Daniel J. Edelman, Inc._Dolezal, Ashley_Short-Form",
+    "fields": [
+      "file_date",
+      "foreign_principle_name",
+      "registrant_name",
+      "registration_num",
+      "signer_name",
+      "signer_title"
+    ],
+    "golden": {
+      "file_date": [
+        "6/18/10"
+      ],
+      "foreign_principle_name": [
+        "Oerlikon Solar"
+      ],
+      "registrant_name": [
+        "Edelman"
+      ],
+      "registration_num": [
+        "3634"
+      ],
+      "signer_name": [],
+      "signer_title": []
+    },
+    "evaluator": "moi-benchmark v1.3 with expansion300 v1.7 normalization",
+    "scoring_eligible": true
+  },
+  "robustness_review": {
+    "status": "accepted_source_gold_static_evidence",
+    "quality_tier": "B_traceable_with_nulls",
+    "quality_flags": {
+      "schema_ok": true,
+      "source_text_nonempty": true,
+      "date_parseable_or_null": true,
+      "no_label_fragments": true,
+      "all_gold_values_traceable": true
+    },
+    "golden_revision": null
+  },
+  "sessions": [
+    {
+      "id": "extract",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "extract",
+          "prompt": "请从本消息附加的 Registration Form PDF `source.pdf` 中提取六个字段：file_date、foreign_principle_name、registrant_name、registration_num、signer_name、signer_title。\n必须在 MOI 真实远程沙箱中使用工具实际读取和解析附件；可使用 PDF 技能或沙箱内的 PDF/OCR 工具。不得只根据文件名猜测，不得使用外部答案。\n字段定位与取值规则：\n1. file_date：优先提取 EXECUTION/签署区的 Date of signature，或报告表的 Date of report；旧版 Amendment 没有上述栏位时，提取签署/宣誓区 Subscribed and sworn 的完整日期。只要签署、报告或宣誓日期完整可辨，就不得用 Received by NSD/FARA Registration Unit、收文章或文件名替代。只有文档没有完整可辨的签署、报告或宣誓日期时，才可使用文档内明确的收件/申报日期。OCR 缺日、月或年时必须先检查 PDF 图像，不得猜补。\n2. registrant_name：Short-Form Registration Statement 取第8项 primary registrant 的机构名称，不取第1项个人姓名；Amendment 和 Dissemination Report 取 Name of Registrant。registration_num 取对应 Registration No. 的编号值，去掉 No. 等字段标签，保留前导零。\n3. foreign_principle_name：Short-Form 取第10项完整回答，保留括号限定语以及多个 principal 的原有顺序和连接词。Amendment 还应检查第4、5项及附件说明；凡原文明确称为 foreign principal 或明确说明新增、续期、终止关系的 principal，均提取其名称。Dissemination Report 取第5项实际名称；只有 See attached list 而所供文档没有名单时填 null，不得猜测。不要混入 registrant、签署人、公证人、服务商或仅在历史服务描述中出现而未被标识为 principal 的主体。\n4. signer_name：只取 EXECUTION/Signature/Name and title 区域中明确可辨的打印姓名、电子签名姓名或手写签名姓名。删除 /s/、eSigned 等电子签名标记及无关 OCR 噪声，只保留姓名。不得用 Short-Form 第1项姓名、文件名或公证人姓名推断签署人；手写或 OCR 无法可靠辨认时填 null。\n5. signer_title：只取签署/报告区域中与 signer_name 同一签署栏明确给出的职务。不要从 Short-Form 第7项 Occupation 或第9项 connection with the primary registrant 推导，也不要取公证人、领事或其他见证人的职务。签署栏没有 title 时填 null。\n字段值保持文档原文，不把字段标签、括号栏名或 OCR 残片并入值。确实不存在或经视觉检查仍无法辨认的标量字段填 null，不要猜测。\n最终只输出一个 JSON 对象，严格包含上述六个键，不要 Markdown、代码围栏或解释。\n类型约束：六个字段的非空值都必须是 JSON 字符串，包括 registration_num；不得输出 JSON 数字、数组或对象。只有字段不存在或无法辨认时才使用 null。\n\n稳健性补充：\n- Dissemination Report 第1项只取 Name of Registrant 的名称行，不拼入地址、地点或其他栏位的公司后缀；第5项取 foreign principal 栏内完整主体名称，并保留同一栏内紧随其后的地点行。\n- Short-Form 第10项如区分 By this filing 与 By prior filings，只取 By this filing 的当前主体；当前部分列出多个主体时全部保留，不因主体是个人而省略，也不拼接历史主体。\n- 编号逐位核对，栏内异常拼写不得按常识纠正。签署区无法形成唯一可靠姓名时仍填 null，不从文件名或其他栏位猜补。\n\n- Dissemination Report 第5项只要主体名称可读就必须提取，不得因为它与第1项相似、看似重复或含异常拼写而填 null；保留完整名称及原文末尾标点。\n- 第1项 registrant 与签署区 Name and title 必须分别定位和逐字符转写，不得相互复制或擅自统一。即使两个姓名只差一个字符，也按各自栏位原文输出；signer_name 只取签署区姓名，所有名称均不得按常识纠拼。\n",
+          "attachments": [
+            "source.pdf"
+          ],
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-818",
+    "source_scope": "new_100",
+    "family": "document_extraction",
+    "source_executor": "api",
+    "source_case_sha256": "2e8000e03b83e611b09f27406e5173fd22d629a09086fe8f3f48eb3cd8c50c23",
+    "local_paths_rebased": 1
+  }
+}

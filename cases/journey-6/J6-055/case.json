@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "J6-055",
+  "workspace": "journey-6",
+  "title": "Spider mix50_020 · car_1 · easy",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "source": {
+    "benchmark": "Spider Mix50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "mix50_020",
+    "difficulty": "easy",
+    "database": "car_1"
+  },
+  "assets": [],
+  "oracles": [],
+  "spidermix": {
+    "question_id": "mix50_020",
+    "question": "What is the number of cars with more than 4 cylinders?",
+    "difficulty": "easy",
+    "source_database": "car_1",
+    "database": "j2_migration_a_spider_car_1",
+    "golden_sql": "SELECT count(*) FROM CARS_DATA WHERE Cylinders  >  4",
+    "ordered": false
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `j2_migration_a_spider_car_1` 回答下面的 NL2SQL 问题。\n问题：What is the number of cars with more than 4 cylinders?\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db j2_migration_a_spider_car_1 --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-164",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_spider",
+    "source_executor": "api",
+    "source_case_sha256": "bcddc3b320068fe9e5feb47634db1125d868d39c66fca74482e020f425e9394e",
+    "local_paths_rebased": 0
+  }
+}

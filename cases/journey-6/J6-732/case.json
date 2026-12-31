@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "J6-732",
+  "workspace": "journey-6",
+  "title": "KLEISTER extraction J2-871",
+  "executor": "api",
+  "timeout_seconds": 1200,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "Kleister-NDA",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "path": "moi-benchmark/document-extracting/datasets/Kleister-NDA/dev-0/in.tsv.xz",
+    "case_id": "d73afdb784cb0d78e49f9eb7f8217a05",
+    "stable_index": null
+  },
+  "assets": [],
+  "oracles": [],
+  "fixtures": [
+    {
+      "path": "source.pdf",
+      "sha256": "e2a2970a585ce85bbf2bd1305ad53ff7bac9296cdfd21fd6a33472af58b521e9"
+    }
+  ],
+  "extraction": {
+    "dataset": "kleister",
+    "source_case_id": "d73afdb784cb0d78e49f9eb7f8217a05",
+    "fields": [
+      "effective_date",
+      "jurisdiction",
+      "party",
+      "term"
+    ],
+    "golden": {
+      "effective_date": [
+        "2010-07-13"
+      ],
+      "jurisdiction": [
+        "New_York"
+      ],
+      "party": [
+        "Axcan_Pharma_Inc.",
+        "Tpg_Capital_LP",
+        "Eurand_N.V."
+      ],
+      "term": [
+        "24_months"
+      ]
+    },
+    "evaluator": "moi-benchmark v1.3 with expansion300 v1.7 normalization; correction-v1",
+    "scoring_eligible": true
+  },
+  "robustness_review": {
+    "status": "corrected_source_contract_evidence",
+    "quality_tier": "B_traceable_with_nulls",
+    "quality_flags": {
+      "schema_ok": true,
+      "source_text_nonempty": true,
+      "iso_effective_date_or_null": true,
+      "normalized_term_or_null": true,
+      "party_count_1_to_6": true,
+      "jurisdiction_scalar_or_null": true,
+      "no_indefinite_string": true,
+      "party_and_jurisdiction_traceable": true
+    },
+    "golden_revision": "correction-v1"
+  },
+  "sessions": [
+    {
+      "id": "extract",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "extract",
+          "prompt": "请从本消息附加的 NDA 合同 PDF `source.pdf` 中提取四个字段：effective_date、jurisdiction、party、term。\n必须在 MOI 真实远程沙箱中使用工具实际读取和解析附件；可使用 PDF 技能或沙箱内的 PDF/OCR 工具。不得只根据文件名猜测，不得使用外部答案。\neffective_date 是当前附件所涉协议的生效日期，归一化为 YYYY-MM-DD。只采用明确标为 Effective Date、Revised Effective Date、Amendment Date 的日期，或协议通过 as of、confirmed and agreed as of the date written above 等表述明确回指的日期；协议明确规定以最晚签署页日期为合同日期时，按该特别约定提取。不得把单纯签署日、双方中较晚签署日、信函页眉日期或归档日自动视为生效日期。附件是修订案时，提取该修订案日期，不替换为被修订原协议日期；无充分日期依据时填 null。\njurisdiction 是协议明确约定的 governing law、管辖国家或州，不得根据地址或主体注册地址猜测。输出国家或州的通用短名，并使用下划线表示空格；省略 State of、Commonwealth of 等不构成法域差异的前缀。仅约定 FERC 或 court of competent jurisdiction 而未指明国家或州时填 null。\nparty 是全部可具名识别的合同法定主体组成的字符串数组。以序言的 by and between/by and among 及 Party 定义为主要依据，并纳入被明确列入合同主体集合、承担合同义务的具名成员；独立签署且承担实体义务也可佐证主体身份。集合别名本身不是额外法定主体，应输出其中具名成员，但不得展开未具名的 subsidiaries、affiliates、employees 或 representatives。不得输出 Recipient、Discloser、Company、Employer 等角色名，不得输出空白占位符、签署人、联系人、顾问或仅属第三方受益人的主体，除非其另有独立合同主体依据。每个法定主体只输出一次；DBA/doing business as 后的商业别名不另列主体，规范输出仅保留法定名称。序言完整法定名称与签署页简写或明显文书不一致冲突时，以序言及 Party 定义为准。\nterm 是保密、非披露及限制使用义务的期限，不是一般合同期限。若一般合同终止期与保密义务存续期同时出现，优先提取明确适用于保密、非披露或限制使用义务的存续期；不得采用 standstill、non-solicitation、non-compete、雇佣期限等其他义务的期限。一般保密义务有固定期限，而 trade secret 等特定信息另有无限期例外时，仍输出一般固定期限。按条款明示的存续数值输出，不把合同期限与终止后的存续期自行相加。结果归一化为 number_unit，即数字与英文单数或复数单位之间使用下划线连接；没有可明确提取的固定期限时填 null；条款明确无限期、持续至信息合法公知，或仅约定终止后继续有效但没有固定截止日时，也填 null，不得输出 indefinite 等字符串。\njurisdiction、party 和 term 使用数据集归一化表示：空格和冒号替换为下划线。确实不存在或无法辨认的标量字段填 null；party 无法识别时返回空数组。不要猜测。\n最终只输出一个 JSON 对象，严格包含 effective_date、jurisdiction、party、term 四个键，不要 Markdown、代码围栏或解释。\n类型约束：effective_date、jurisdiction、term 的非空值都必须是 JSON 字符串；party 必须是 JSON 字符串数组。只有标量字段缺失或无法辨认时才使用 null。\n\n稳健性补充：\n- 显式定义的 Effective Date 或 Revised Effective Date 优先于 entered into/as of 的序言日期。附件包含一份或多份修订案时，取所供文档中最新修订案明确标注的 Amendment Date，不用原协议日期或修订事项截止日替代。\n- 协议正文明确 entered into/as of 或 executed this ... day 的完整日期可作为协议日期；信函顶部日期只有在签署区明确 acknowledged/agreed/confirmed、accepted 或回指该日期时才采用，不能仅凭孤立签署日推断。\n- party 以序言和签署页的完整法定名称互证；签署页补充的法定公司后缀应保留，不把未被原文列为主体的第三方写入。\n\n稳健性修正 v1：\n- 只有签署日期而没有明确 effective/as of/协议日期依据时，effective_date 必须为 null；附件含多份修订文件时取最新修订文件明确日期。\n- term 只取保密、非披露或限制使用义务期限，不采用雇佣、non-solicitation、non-compete、standstill 或法院兜底期限；一般合同固定期与保密义务无限期同时存在时为 null，trade secret 单独无限期不排除一般固定保密期限。\n- party 展开序言中明确列名的法定主体，保留名称中的法定标点，集合别名本身不作为主体；个人主体不附加 M.D. 等专业头衔。\n",
+          "attachments": [
+            "source.pdf"
+          ],
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-871",
+    "source_scope": "new_100",
+    "family": "document_extraction",
+    "source_executor": "api",
+    "source_case_sha256": "bb34e7caa914318212246acf74719fef1a73198cf08219e89e37d1e9606fc8f3",
+    "local_paths_rebased": 1
+  }
+}

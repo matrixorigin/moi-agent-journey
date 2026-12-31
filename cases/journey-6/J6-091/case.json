@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "J6-091",
+  "workspace": "journey-6",
+  "title": "Enron e18_senders_more_than_100 · easy",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "Enron Golden50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "e18_senders_more_than_100",
+    "difficulty": "easy",
+    "database": "enron_eval"
+  },
+  "assets": [],
+  "oracles": [],
+  "enron": {
+    "question_id": "e18_senders_more_than_100",
+    "question": "哪些有效发件地址发送了超过100封邮件？发件地址先去除首尾空格并转为小写，忽略NULL和空字符串；列出发件地址和不同邮件ID数量，先按数量降序、再按地址升序排列。",
+    "difficulty": "easy",
+    "source_database": "enron_eval",
+    "database": "migration_b_enron_6db22006",
+    "golden_sql": "SELECT LOWER(TRIM(`from`)) AS sender, COUNT(DISTINCT `id`) AS email_count\nFROM `enron_emailinfo`\nWHERE `from` IS NOT NULL AND TRIM(`from`) <> ''\nGROUP BY LOWER(TRIM(`from`))\nHAVING COUNT(DISTINCT `id`) > 100\nORDER BY email_count DESC, sender ASC",
+    "ordered": true,
+    "executor_revision": "executor-native-result-replay-v2",
+    "case_revision": "case-unchanged-v1"
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `migration_b_enron_6db22006` 回答下面的 Enron NL2SQL 问题。\n问题：哪些有效发件地址发送了超过100封邮件？发件地址先去除首尾空格并转为小写，忽略NULL和空字符串；列出发件地址和不同邮件ID数量，先按数量降序、再按地址升序排列。\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db migration_b_enron_6db22006 --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-200",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_enron",
+    "source_executor": "api",
+    "source_case_sha256": "b439bc27b13d51fc9923394fe0ce03a8cc4c9e3e78afcff55991e5118430c843",
+    "local_paths_rebased": 0
+  }
+}

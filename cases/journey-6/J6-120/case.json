@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "J6-120",
+  "workspace": "journey-6",
+  "title": "Enron h07_sender_receiver_overlap_people · hard",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "Enron Golden50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "h07_sender_receiver_overlap_people",
+    "difficulty": "hard",
+    "database": "enron_eval"
+  },
+  "assets": [],
+  "oracles": [],
+  "enron": {
+    "question_id": "h07_sender_receiver_overlap_people",
+    "question": "仅考虑campbell-l、allen-p和badeer-r三个归档员工目录。对每个people，将其保存邮件中的规范化发件地址与规范化标准收件地址合并为通信地址集合；找出至少出现在其中两个不同people集合中的地址，列出地址和涉及的不同people数量，按people数量降序、地址升序排列。",
+    "difficulty": "hard",
+    "source_database": "enron_eval",
+    "database": "migration_c_enron_aa94705e",
+    "golden_sql": "WITH communication_addresses AS (\n  SELECT DISTINCT TRIM(e.`people`) AS people,\n                  LOWER(TRIM(i.`from`)) AS address\n  FROM `enron_email` AS e\n  JOIN `enron_emailinfo` AS i ON i.`id` = e.`id`\n  WHERE e.`people` IN ('campbell-l', 'allen-p', 'badeer-r')\n    AND i.`from` IS NOT NULL AND TRIM(i.`from`) <> ''\n\n  UNION\n\n  SELECT DISTINCT TRIM(e.`people`) AS people,\n                  LOWER(TRIM(t.`to`)) AS address\n  FROM `enron_email` AS e\n  JOIN `enron_emailto` AS t ON t.`id` = e.`id`\n  WHERE e.`people` IN ('campbell-l', 'allen-p', 'badeer-r')\n    AND t.`to` IS NOT NULL AND TRIM(t.`to`) <> ''\n)\nSELECT address, COUNT(DISTINCT people) AS people_count\nFROM communication_addresses\nGROUP BY address\nHAVING COUNT(DISTINCT people) >= 2\nORDER BY people_count DESC, address ASC",
+    "ordered": true
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `migration_c_enron_aa94705e` 回答下面的 Enron NL2SQL 问题。\n问题：仅考虑campbell-l、allen-p和badeer-r三个归档员工目录。对每个people，将其保存邮件中的规范化发件地址与规范化标准收件地址合并为通信地址集合；找出至少出现在其中两个不同people集合中的地址，列出地址和涉及的不同people数量，按people数量降序、地址升序排列。\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db migration_c_enron_aa94705e --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-229",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_enron",
+    "source_executor": "api",
+    "source_case_sha256": "3253ce5ed058cced2adafe82501e56bd737847d8bea32ba3b4b55fd1c8a35670",
+    "local_paths_rebased": 0
+  }
+}

@@ -27,6 +27,7 @@
       "executor": "feishu",
       "batch_jobs": 1,
       "case_timeout_seconds": 300
-    }
+    },
+    {"workspace": "journey-6", "subtitle": "Isolated Benchmark Registry", "purpose": "综合基准用例库（独立 QA，通用执行未启用）", "coverage_status": "import_only", "concurrency": 1, "case_timeout_seconds": 3600, "cases": []}
   ]
 }

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "J6-605",
+  "title": "Document parsing · 08页面的标题相似度高被当做页眉.pptx",
+  "task_family": "document_parsing",
+  "executor": "api",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "半导体场景模拟数据",
+    "case_id": "3907ec0c31cf",
+    "format": "pptx",
+    "source_file": "source/cases/3907ec0c31cf/08页面的标题相似度高被当做页眉.pptx",
+    "source_sha256": "389a4aee4c09b63ca98edd351a82f173ca20e4fd2a1b50e0eedf4e68c0dfdb5d",
+    "golden_file": "source/cases/3907ec0c31cf/08页面的标题相似度高被当做页眉.pptx.json",
+    "golden_sha256": "e36a8f7969485577e32b0bced57b3a1cf05ba118c615573862b73a73ee60894a",
+    "golden_reviewed": true,
+    "manifest_path": "source/semiconductor-private-manifest.json",
+    "manifest_sha256": "cad3aa728a6151acd6be3d70dd873db1d97ba66e5a3846d4e7bc96d18c2b3c85",
+    "scorer": {
+      "repository": "matrixorigin/moi-parse-bench",
+      "commit": "06faf76112c998835f0f9ca174a5f2d311d559f2",
+      "package": "moi-parsing-benchmark",
+      "package_version": "1.0.0",
+      "contract": "semiconductor-private-score-v1"
+    }
+  },
+  "parsing": {
+    "page_count": 7,
+    "parser_page_count": 7
+  },
+  "acceptance": {
+    "expected_result": "Parse the actual source document and score the real output against the reviewed Golden using the pinned scorer; retain the per-dimension result.",
+    "null_policy": "Missing parser output, execution evidence, or scorer evidence is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-744",
+    "source_scope": "document_parsing_50",
+    "family": "document_parsing",
+    "source_executor": "document_parsing",
+    "source_case_sha256": "048907ed542c825b3b9d4ed922786080866196fbc83710e19425dc064e7a9269",
+    "local_paths_rebased": 0
+  }
+}

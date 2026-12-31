@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "J6-114",
+  "workspace": "journey-6",
+  "title": "Enron h01_two_way_communication · hard",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "Enron Golden50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "h01_two_way_communication",
+    "difficulty": "hard",
+    "database": "enron_eval"
+  },
+  "assets": [],
+  "oracles": [],
+  "enron": {
+    "question_id": "h01_two_way_communication",
+    "question": "有多少个邮箱既发过邮件，也收过邮件？",
+    "difficulty": "hard",
+    "source_database": "enron_eval",
+    "database": "migration_c_enron_aa94705e",
+    "golden_sql": "WITH senders AS (\n  SELECT DISTINCT LOWER(TRIM(`from`)) AS address\n  FROM `enron_emailinfo`\n  WHERE `from` IS NOT NULL AND TRIM(`from`) <> ''\n), recipients AS (\n  SELECT DISTINCT LOWER(TRIM(`to`)) AS address\n  FROM `enron_emailto`\n  WHERE `to` IS NOT NULL AND TRIM(`to`) <> ''\n)\nSELECT COUNT(*) AS two_way_address_count\nFROM senders AS s\nJOIN recipients AS r ON r.address = s.address",
+    "ordered": false
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `migration_c_enron_aa94705e` 回答下面的 Enron NL2SQL 问题。\n问题：有多少个邮箱既发过邮件，也收过邮件？\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db migration_c_enron_aa94705e --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-223",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_enron",
+    "source_executor": "api",
+    "source_case_sha256": "2994ac4c103c2438111a6679d8134fd88ca6dc9e0c1779944d5250e4f55d7d3e",
+    "local_paths_rebased": 0
+  }
+}

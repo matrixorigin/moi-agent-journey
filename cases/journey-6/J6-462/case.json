@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "J6-462",
+  "title": "Memoria branch-diff-merge · bdm-formal-012-main-advance-1",
+  "task_family": "memoria",
+  "executor": "knowledge",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "branch-diff-merge",
+    "case_id": "bdm-formal-012-main-advance-1",
+    "case_sha256": "58de4467238501a6e593df889a3442dc4e2c62cf146aa4ee3059039157f39a71",
+    "dataset_path": "source/branch-diff-merge/branch-diff-merge-formal-v1.jsonl",
+    "dataset_sha256": "1ab31b80239af787c19724e76af010cb341f7066d88a0e73cf0a3ff535ed1560",
+    "schema_path": "source/branch-diff-merge/branch-diff-merge-formal-v1.schema.json",
+    "schema_sha256": "158a8e140a9f6c4069b0a23ddb8265ae0b697ab614b54e9d98a67b07f5fa81a7",
+    "runner_path": "runner/run_branch_diff_merge_formal.py",
+    "runner_sha256": "0b1c26695a8878e0e469b5651be1df16cd0a980692592b5de38ed06e6405d1c7"
+  },
+  "memoria": {
+    "suite": "branch-diff-merge-formal-v1",
+    "category": "branch_isolation",
+    "subtype": "main_advance",
+    "tags": [
+      "branch-isolation",
+      "behind-main",
+      "main-advance"
+    ],
+    "operations_count": 10,
+    "assertions_count": 7
+  },
+  "acceptance": {
+    "contract": "original-formal-runner-v1",
+    "expected_result": "All source-defined operations and assertions must pass; product failures never rewrite the source expectations.",
+    "null_policy": "Missing execution evidence or unavailable scoring is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-601",
+    "source_scope": "prior_memoria_200",
+    "family": "knowledge_base_qa",
+    "source_executor": "memoria_feature",
+    "source_case_sha256": "9aa731bbd387f582c41d9b3dca9ad75eb03d1d632403ea09098f09186451f213",
+    "local_paths_rebased": 0
+  }
+}

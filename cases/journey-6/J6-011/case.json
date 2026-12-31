@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "J6-011",
+  "workspace": "journey-6",
+  "title": "创建同时绑定两个 Skill 的智能体并分别使用",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "source": {
+    "benchmark": "MOI product journey"
+  },
+  "assets": [],
+  "oracles": [],
+  "random_tokens": [
+    "agent_name",
+    "sheet_name",
+    "doc_name",
+    "sheet_content",
+    "doc_content"
+  ],
+  "builder_names": [
+    "agent_name"
+  ],
+  "sessions": [
+    {
+      "id": "builder",
+      "delivery_kind": "agent",
+      "expected_checks": 10,
+      "turns": [
+        {
+          "phase": "create",
+          "prompt": "请创建名为 {agent_name} 的办公智能体，既能生成 Excel 表格，也能生成 Word 文档。请同时绑定 xlsx 技能（moi.agent.momo.skill.xlsx）和 docx 技能（moi.agent.momo.skill.docx），先展示候选，不要确认创建。",
+          "action": {
+            "type": "commit_builder_with_resources",
+            "agent_name": "{agent_name}",
+            "capture_current": true,
+            "resources": [
+              {
+                "kind": "skills",
+                "id": "moi.agent.momo.skill.xlsx"
+              },
+              {
+                "kind": "skills",
+                "id": "moi.agent.momo.skill.docx"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "combined_agent",
+      "agent_from": "builder",
+      "delivery_kind": "file",
+      "expected_checks": 10,
+      "turns": [
+        {
+          "phase": "spreadsheet",
+          "prompt": "请生成并交付名为 {sheet_name}.xlsx 的 Excel 文件，在第一个工作表的 A1 填入 {sheet_content}。",
+          "action": {
+            "type": "deliver_xlsx_with_skill",
+            "skill_id": "moi.agent.momo.skill.xlsx",
+            "skill_path": "workspace",
+            "filename": "{sheet_name}.xlsx",
+            "content": "{sheet_content}"
+          }
+        },
+        {
+          "phase": "document",
+          "prompt": "再生成并交付名为 {doc_name}.docx 的 Word 文档，正文写入标记 {doc_content}。",
+          "action": {
+            "type": "deliver_ooxml_with_skill",
+            "kind": "docx",
+            "skill_id": "moi.agent.momo.skill.docx",
+            "skill_path": "workspace",
+            "filename": "{doc_name}.docx",
+            "content": "{doc_content}"
+          }
+        },
+        {
+          "phase": "csv_summary",
+          "prompt": "最后生成并交付 {sheet_name}.csv，使用 UTF-8 CSV。表头严格为 artifact,marker；数据严格为两行，第一行 spreadsheet,{sheet_content}，第二行 document,{doc_content}。不要增加其他列或行。",
+          "action": {
+            "type": "deliver_csv_artifact",
+            "filename": "{sheet_name}.csv",
+            "fieldnames": [
+              "artifact",
+              "marker"
+            ],
+            "rows": [
+              {
+                "artifact": "spreadsheet",
+                "marker": "{sheet_content}"
+              },
+              {
+                "artifact": "document",
+                "marker": "{doc_content}"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-30",
+    "source_scope": "existing_base_173",
+    "family": "legacy_api",
+    "source_executor": "api",
+    "source_case_sha256": "8c072ef351859c2803523a1098148248b2497218acf45919d9b6ae7647a45d8f",
+    "local_paths_rebased": 0
+  }
+}

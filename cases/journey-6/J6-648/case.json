@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "J6-648",
+  "title": "Document parsing · 中芯国际文档解析项目_鱼骨图.pdf",
+  "task_family": "document_parsing",
+  "executor": "api",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "半导体场景模拟数据",
+    "case_id": "84949e249544",
+    "format": "pdf",
+    "source_file": "source/cases/84949e249544/中芯国际文档解析项目_鱼骨图.pdf",
+    "source_sha256": "2a42f56ac6f2e76b444f699ef1caadff46a53a25767541a84b89322a4b72dd58",
+    "golden_file": "source/cases/84949e249544/中芯国际文档解析项目_鱼骨图.pdf.json",
+    "golden_sha256": "d1d0709aa895bdea5fcc3037d8130a609778a194a3659f8a6b3eb42dd0f6d95f",
+    "golden_reviewed": true,
+    "manifest_path": "source/semiconductor-private-manifest.json",
+    "manifest_sha256": "cad3aa728a6151acd6be3d70dd873db1d97ba66e5a3846d4e7bc96d18c2b3c85",
+    "scorer": {
+      "repository": "matrixorigin/moi-parse-bench",
+      "commit": "06faf76112c998835f0f9ca174a5f2d311d559f2",
+      "package": "moi-parsing-benchmark",
+      "package_version": "1.0.0",
+      "contract": "semiconductor-private-score-v1"
+    }
+  },
+  "parsing": {
+    "page_count": 6,
+    "parser_page_count": 6
+  },
+  "acceptance": {
+    "expected_result": "Parse the actual source document and score the real output against the reviewed Golden using the pinned scorer; retain the per-dimension result.",
+    "null_policy": "Missing parser output, execution evidence, or scorer evidence is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-787",
+    "source_scope": "document_parsing_50",
+    "family": "document_parsing",
+    "source_executor": "document_parsing",
+    "source_case_sha256": "637e3af00d6169194463d520e5a3da4c80c8708b5d4bbd8aace2bb4879d5cf36",
+    "local_paths_rebased": 0
+  }
+}

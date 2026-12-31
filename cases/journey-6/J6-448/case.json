@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "J6-448",
+  "title": "Memoria snapshot-rollback · sr-formal-048-missing-snapshot",
+  "task_family": "memoria",
+  "executor": "knowledge",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "snapshot-rollback",
+    "case_id": "sr-formal-048-missing-snapshot",
+    "case_sha256": "0fdac29d8a0c0c97baaec6108a64ecc105f63dd8059bbfef3c95e5912c49ca78",
+    "dataset_path": "source/snapshot-rollback/snapshot-rollback-formal-v1.jsonl",
+    "dataset_sha256": "be11f4e1355564eb56fc2e8586de2b937f795a84bd2aee419b8642e9a50677d9",
+    "schema_path": "source/snapshot-rollback/snapshot-rollback-formal-v1.schema.json",
+    "schema_sha256": "9c5dfc0ec75d18c914feff878bcdd6b841fc595001826744fe9633f428239c8d",
+    "runner_path": "runner/run_snapshot_rollback_smoke.py",
+    "runner_sha256": "0a1674f2ec918604ca40ba9febcbd24231dd1f056ddacfaaf7377ed40e0dda38"
+  },
+  "memoria": {
+    "suite": "snapshot-rollback-formal-v1",
+    "category": "edge_failure",
+    "subtype": null,
+    "tags": [
+      "edge",
+      "missing-snapshot",
+      "expected-error",
+      "retrieval"
+    ],
+    "operations_count": 4,
+    "assertions_count": 4
+  },
+  "acceptance": {
+    "contract": "original-formal-runner-v1",
+    "expected_result": "All source-defined operations and assertions must pass; product failures never rewrite the source expectations.",
+    "null_policy": "Missing execution evidence or unavailable scoring is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-587",
+    "source_scope": "prior_memoria_200",
+    "family": "knowledge_base_qa",
+    "source_executor": "memoria_feature",
+    "source_case_sha256": "bd87e42c1e25eed0055a76162b3833c9c82c187c54bade8f28d8234041917593",
+    "local_paths_rebased": 0
+  }
+}

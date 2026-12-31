@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "J6-500",
+  "title": "Memoria branch-diff-merge · bdm-formal-050-same-delete-1",
+  "task_family": "memoria",
+  "executor": "knowledge",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "branch-diff-merge",
+    "case_id": "bdm-formal-050-same-delete-1",
+    "case_sha256": "abc9238d2453c59e2237e9b56b4abb54a30bc52f33d2acbf4b8935de8e60ba67",
+    "dataset_path": "source/branch-diff-merge/branch-diff-merge-formal-v1.jsonl",
+    "dataset_sha256": "1ab31b80239af787c19724e76af010cb341f7066d88a0e73cf0a3ff535ed1560",
+    "schema_path": "source/branch-diff-merge/branch-diff-merge-formal-v1.schema.json",
+    "schema_sha256": "158a8e140a9f6c4069b0a23ddb8265ae0b697ab614b54e9d98a67b07f5fa81a7",
+    "runner_path": "runner/run_branch_diff_merge_formal.py",
+    "runner_sha256": "0b1c26695a8878e0e469b5651be1df16cd0a980692592b5de38ed06e6405d1c7"
+  },
+  "memoria": {
+    "suite": "branch-diff-merge-formal-v1",
+    "category": "conflict_detection",
+    "subtype": "same_delete",
+    "tags": [
+      "conflict-detection",
+      "same-delete",
+      "main-preservation",
+      "negative-control"
+    ],
+    "operations_count": 12,
+    "assertions_count": 6
+  },
+  "acceptance": {
+    "contract": "original-formal-runner-v1",
+    "expected_result": "All source-defined operations and assertions must pass; product failures never rewrite the source expectations.",
+    "null_policy": "Missing execution evidence or unavailable scoring is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-639",
+    "source_scope": "prior_memoria_200",
+    "family": "knowledge_base_qa",
+    "source_executor": "memoria_feature",
+    "source_case_sha256": "a5410bf7f2ba3aa8abccbd79af1a288b5de7cdcd301aa7b907bbf3226894cec1",
+    "local_paths_rebased": 0
+  }
+}

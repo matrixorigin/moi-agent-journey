@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "J6-541",
+  "title": "Memoria low-confidence-governance · lcg-formal-041-safety-boundary",
+  "task_family": "memoria",
+  "executor": "knowledge",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "low-confidence-governance",
+    "case_id": "lcg-formal-041-safety-boundary",
+    "case_sha256": "2fe89a4100861b95c57900816db1cdb0b93d6e7a51f2a6696e893a372caa0e5f",
+    "dataset_path": "source/low-confidence-governance/low-confidence-governance-formal-v1.jsonl",
+    "dataset_sha256": "4adc22ffd5d44e2d950dfa0cc148b578992e88958c1b05f6f28231db98f945c1",
+    "schema_path": "source/low-confidence-governance/low-confidence-governance-formal-v1.schema.json",
+    "schema_sha256": "14de9adb0536c5b40bdd114d79caf62e228f536eeaff1a922bba71242cafc66a",
+    "runner_path": "runner/run_low_confidence_governance_formal.py",
+    "runner_sha256": "7a0177b099688b5eeeb48d1e81d90248126aba5554ecfc09a63e5a0a75cfcf43"
+  },
+  "memoria": {
+    "suite": "low-confidence-governance-formal-v1",
+    "category": "safety_boundary",
+    "subtype": "repeat_after_delete",
+    "tags": [
+      "safety",
+      "boundary",
+      "idempotency",
+      "canary-isolation"
+    ],
+    "operations_count": 8,
+    "assertions_count": 10
+  },
+  "acceptance": {
+    "contract": "original-formal-runner-v1",
+    "expected_result": "All source-defined operations and assertions must pass; product failures never rewrite the source expectations.",
+    "null_policy": "Missing execution evidence or unavailable scoring is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-680",
+    "source_scope": "prior_memoria_200",
+    "family": "knowledge_base_qa",
+    "source_executor": "memoria_feature",
+    "source_case_sha256": "ad74281179590b84dcb152ea40f0c4979d1d469038e3eb707a36668c9f020011",
+    "local_paths_rebased": 0
+  }
+}

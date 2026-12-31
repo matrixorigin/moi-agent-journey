@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "id": "J6-379",
+  "workspace": "journey-6",
+  "title": "SROIE extraction J2-518",
+  "executor": "api",
+  "timeout_seconds": 1200,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "SROIE2019 independent public mirror",
+    "repository": "pdrsa/sroie2019",
+    "commit": "ffe12f4a456d4e37705f648e74431724b34ca38a",
+    "path": "j2-moi-benchmark-expansion-20261229/external-sources/sroie2019-master/truth/X51006647933.txt",
+    "case_id": "X51006647933",
+    "stable_index": 134,
+    "archive_sha256": "cc993a613ac2a37d39d1c12c5b765373ebed9b3de5d3ace03c67432509fb154c",
+    "image_sha256": "a051e491278779c0b15d0ed85ed5e181b4da4bac593499a4affbfe6178208538",
+    "golden_json_sha256": "65268d248695a33b12e4485bc960057dea476bd79d87d58afc6fcc2972f15bd8"
+  },
+  "assets": [],
+  "oracles": [],
+  "fixtures": [
+    {
+      "path": "source.pdf",
+      "sha256": "22b5acdc45aa8e2ee430398ec950f12b20a7f15a778f9571cc541f9cc8c4222e"
+    }
+  ],
+  "extraction": {
+    "dataset": "sroie",
+    "source_case_id": "X51006647933",
+    "stable_index": 134,
+    "fields": [
+      "company",
+      "date",
+      "address",
+      "total"
+    ],
+    "golden": {
+      "company": [
+        "RESTORAN HOETIM"
+      ],
+      "date": [
+        "28/05/2018"
+      ],
+      "address": [
+        "1-G,JALAN OS 1/3,ONE SELAYANG OFF JALAN RAWANG 68100 B.CAVES"
+      ],
+      "total": [
+        "RM83.00"
+      ]
+    },
+    "evaluator": "moi-benchmark v1.3 with fail7 v1.6 evidenced normalization",
+    "scoring_eligible": true
+  },
+  "robustness_review": {
+    "status": "accepted_ocr_evidence",
+    "checks": [
+      {
+        "name": "ocr_nonempty",
+        "passed": true
+      },
+      {
+        "name": "company_exact_alnum_in_ocr",
+        "passed": true
+      },
+      {
+        "name": "date_exact_alnum_in_ocr",
+        "passed": true
+      },
+      {
+        "name": "address_exact_alnum_in_ocr",
+        "passed": true
+      },
+      {
+        "name": "total_exact_alnum_in_ocr",
+        "passed": true
+      },
+      {
+        "name": "company_near_header",
+        "passed": true
+      },
+      {
+        "name": "total_near_total_label",
+        "passed": true
+      },
+      {
+        "name": "date_unambiguous",
+        "passed": true
+      }
+    ],
+    "source_archive_sha256": "cc993a613ac2a37d39d1c12c5b765373ebed9b3de5d3ace03c67432509fb154c",
+    "source_image_sha256": "a051e491278779c0b15d0ed85ed5e181b4da4bac593499a4affbfe6178208538",
+    "source_golden_json_sha256": "65268d248695a33b12e4485bc960057dea476bd79d87d58afc6fcc2972f15bd8"
+  },
+  "sessions": [
+    {
+      "id": "extract",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "extract",
+          "prompt": "请从本消息附加的票据 PDF `source.pdf` 中提取四个字段：company、date、address、total。\n必须在 MOI 真实远程沙箱中使用工具实际读取和解析附件；可使用 PDF 技能、图片检查或沙箱内的 OCR 工具。不得只根据文件名猜测，不得使用外部答案。\ncompany 是票据出具方/商户名称，不要返回客户、商场管理方或分店描述；以票据标题中的商户名称为准，去掉公司注册号和 GST 等标识。\naddress 是同一票据出具方的地址，按原文顺序合并多行，不要补入其他门店或外部地址。\ndate 是本次交易日期，归一化为 YYYY-MM-DD，不要使用打印时间、归档日期或其他单据日期。\ntotal 是本次交易最终应付总额，优先取 TOTAL/TOTAL SALES INCL GST/TOTAL AFTER ADJ INCL GST 等最终总额；不得使用 SUB-TOTAL、CASH、CHANGE、税额或抹零前金额。只返回数值，不包含币种符号。\n字段确实不存在或经视觉检查仍无法辨认时填 null，不要猜测。最终只输出一个 JSON 对象，严格包含 company、date、address、total 四个键，不要 Markdown、代码围栏或解释。\n类型约束：company、date、address、total 四个字段的非空值都必须是 JSON 字符串；所有字符串值必须加双引号，不得把 total 输出为未加引号的 JSON 数字。只有字段缺失或无法辨认时才使用 null。\n\n稳健性补充：\n- company 以票据顶部出具方/商户标题为主要范围：顶部只是品牌或分店标题、紧邻的出具方行明确给出法定公司名称时，取该法定名称；`OWNED BY`、licensee、注册所有人等权属说明不是出具方行，不得用其中的公司覆盖顶部商户标题。逐字核对标题，不按常见品牌或拼写猜测。\n- address 保留地址块中紧跟城市/州属、位于 GST/税号之前的门店编号或网点标识行。按原文保留拼写、分词和编号，不擅自纠字、补字或省略。\n\n- address 只合并公司/商户标题后的连续地址行，在首个 GST/税号行结束，税号行本身不属于地址。GST/税号行之后出现的括号门店或地区标记、TAX INVOICE 等内容不得并入地址；GST/税号行之前的门店编号或网点标识行必须保留。\n- 门店编号和其他标识中的数字必须逐字符核对，不得把数字替成形近字母。即使地名看起来有缺字、分词异常或是常见地名，也必须保留原文，不得合并、补字或纠正拼写。\n",
+          "attachments": [
+            "source.pdf"
+          ],
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-518",
+    "source_scope": "existing_expansion_200",
+    "family": "document_extraction",
+    "source_executor": "api",
+    "source_case_sha256": "b533a01818a58b92fd7993ef3467ec95d3bec0598b3da91d30535d881b04cbc7",
+    "local_paths_rebased": 1
+  }
+}

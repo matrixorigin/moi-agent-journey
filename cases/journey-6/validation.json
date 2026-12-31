@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-31T05:54:01.773006+00:00",
+  "status": "PASS",
+  "passed": 10,
+  "total": 10,
+  "case_count": 755,
+  "fixture_count": 404,
+  "family_counts": {
+    "legacy_api": 23,
+    "nl2sql_spider": 50,
+    "nl2sql_enron": 53,
+    "document_extraction": 379,
+    "knowledge_base_qa": 200,
+    "document_parsing": 50
+  },
+  "baseline_outcome_counts": {
+    "FAIL": 91,
+    "PASS": 658,
+    "QUARANTINED": 2,
+    "UNCERTAIN": 4
+  },
+  "checks": [
+    {
+      "check": "case_count_755",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "sequential_unique_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "source_ids_unique",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "family_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "baseline_outcomes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "sixteen_disjoint_batches",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "generic_ci_disabled",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "all_cases_load_and_hash_match",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "no_absolute_workspace_paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "production_journey6_rejected",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

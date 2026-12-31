@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "J6-038",
+  "workspace": "journey-6",
+  "title": "Spider mix50_015 · concert_singer · easy",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "source": {
+    "benchmark": "Spider Mix50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "mix50_015",
+    "difficulty": "easy",
+    "database": "concert_singer"
+  },
+  "assets": [],
+  "oracles": [],
+  "spidermix": {
+    "question_id": "mix50_015",
+    "question": "What are  the different countries with singers above age 20?",
+    "difficulty": "easy",
+    "source_database": "concert_singer",
+    "database": "j2_migration_a_spider_concert",
+    "golden_sql": "SELECT DISTINCT country FROM singer WHERE age  >  20",
+    "ordered": false
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `j2_migration_a_spider_concert` 回答下面的 NL2SQL 问题。\n问题：What are  the different countries with singers above age 20?\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db j2_migration_a_spider_concert --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-147",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_spider",
+    "source_executor": "api",
+    "source_case_sha256": "6e8a8737e12e4409403d8fa455b075b86349d19c91e38ae949870382345efed1",
+    "local_paths_rebased": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "J6-117",
+  "workspace": "journey-6",
+  "title": "Enron h04_top_senders_per_owner · hard",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "Enron Golden50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "h04_top_senders_per_owner",
+    "difficulty": "hard",
+    "database": "enron_eval"
+  },
+  "assets": [],
+  "oracles": [],
+  "enron": {
+    "question_id": "h04_top_senders_per_owner",
+    "question": "对每个非空归档员工目录people，统计其保存邮件中各规范化发件地址发送的不同邮件数；在每个people内部按邮件数降序、发件地址升序编号，列出每个people的前3个发件地址、邮件数和名次，最后按people升序、名次升序排列。",
+    "difficulty": "hard",
+    "source_database": "enron_eval",
+    "database": "migration_c_enron_aa94705e",
+    "golden_sql": "WITH sender_counts AS (\n  SELECT\n    TRIM(e.`people`) AS people,\n    LOWER(TRIM(i.`from`)) AS sender,\n    COUNT(DISTINCT i.`id`) AS email_count\n  FROM `enron_email` AS e\n  JOIN `enron_emailinfo` AS i ON i.`id` = e.`id`\n  WHERE e.`people` IS NOT NULL AND TRIM(e.`people`) <> ''\n    AND i.`from` IS NOT NULL AND TRIM(i.`from`) <> ''\n  GROUP BY TRIM(e.`people`), LOWER(TRIM(i.`from`))\n), ranked AS (\n  SELECT\n    people, sender, email_count,\n    ROW_NUMBER() OVER (\n      PARTITION BY people\n      ORDER BY email_count DESC, sender ASC\n    ) AS sender_rank\n  FROM sender_counts\n)\nSELECT people, sender, email_count, sender_rank\nFROM ranked\nWHERE sender_rank <= 3\nORDER BY people ASC, sender_rank ASC",
+    "ordered": true
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `migration_c_enron_aa94705e` 回答下面的 Enron NL2SQL 问题。\n问题：对每个非空归档员工目录people，统计其保存邮件中各规范化发件地址发送的不同邮件数；在每个people内部按邮件数降序、发件地址升序编号，列出每个people的前3个发件地址、邮件数和名次，最后按people升序、名次升序排列。\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db migration_c_enron_aa94705e --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-226",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_enron",
+    "source_executor": "api",
+    "source_case_sha256": "dcc73925ed644ddf55c7a4596e109e3eec9e78a5c31158dad6c908e3ee559f59",
+    "local_paths_rebased": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "J6-098",
+  "workspace": "journey-6",
+  "title": "Enron m05_avg_recipients_per_email · medium",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "Enron Golden50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "m05_avg_recipients_per_email",
+    "difficulty": "medium",
+    "database": "enron_eval"
+  },
+  "assets": [],
+  "oracles": [],
+  "enron": {
+    "question_id": "m05_avg_recipients_per_email",
+    "question": "哪些发件人的邮件平均会发给3个人以上？按平均收件人数从高到低排列。",
+    "difficulty": "medium",
+    "source_database": "enron_eval",
+    "database": "migration_b_enron_6db22006",
+    "golden_sql": "WITH per_email AS (\n  SELECT\n    i.`id`,\n    LOWER(TRIM(i.`from`)) AS sender,\n    COUNT(DISTINCT CASE\n      WHEN t.`to` IS NOT NULL AND TRIM(t.`to`) <> ''\n      THEN LOWER(TRIM(t.`to`))\n    END) AS recipient_count\n  FROM `enron_emailinfo` AS i\n  LEFT JOIN `enron_emailto` AS t ON t.`id` = i.`id`\n  WHERE i.`from` IS NOT NULL AND TRIM(i.`from`) <> ''\n  GROUP BY i.`id`, LOWER(TRIM(i.`from`))\n)\nSELECT sender, ROUND(AVG(recipient_count), 2) AS avg_recipient_count\nFROM per_email\nGROUP BY sender\nHAVING AVG(recipient_count) > 3\nORDER BY avg_recipient_count DESC, sender ASC",
+    "ordered": true
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `migration_b_enron_6db22006` 回答下面的 Enron NL2SQL 问题。\n问题：哪些发件人的邮件平均会发给3个人以上？按平均收件人数从高到低排列。\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db migration_b_enron_6db22006 --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-207",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_enron",
+    "source_executor": "api",
+    "source_case_sha256": "a9b4f0c3125cddc9258a8c9c5c72a38fc90a54d7e66000d3a51a29fc2f425809",
+    "local_paths_rebased": 0
+  }
+}

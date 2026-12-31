@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "J6-029",
+  "workspace": "journey-6",
+  "title": "Spider mix50_006 · car_1 · easy",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "source": {
+    "benchmark": "Spider Mix50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "mix50_006",
+    "difficulty": "easy",
+    "database": "car_1"
+  },
+  "assets": [],
+  "oracles": [],
+  "spidermix": {
+    "question_id": "mix50_006",
+    "question": "What is the maximum mpg of the cars that had 8 cylinders or that were produced before 1980 ?",
+    "difficulty": "easy",
+    "source_database": "car_1",
+    "database": "j2_migration_a_spider_car_1",
+    "golden_sql": "select max(mpg) from cars_data where cylinders  =  8 or year  <  1980",
+    "ordered": false
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `j2_migration_a_spider_car_1` 回答下面的 NL2SQL 问题。\n问题：What is the maximum mpg of the cars that had 8 cylinders or that were produced before 1980 ?\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db j2_migration_a_spider_car_1 --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-138",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_spider",
+    "source_executor": "api",
+    "source_case_sha256": "e76af1c9bcf4af3ccd02cf07e43f470791b84cb01aa824d9b5217d80d4b0d18e",
+    "local_paths_rebased": 0
+  }
+}

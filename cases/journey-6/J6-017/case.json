@@ -1,0 +1,76 @@
+{
+  "title": "同轮交付多个文件并分别核验",
+  "random_tokens": [
+    "first",
+    "second",
+    "content_a",
+    "content_b"
+  ],
+  "sessions": [
+    {
+      "id": "files",
+      "delivery_kind": "file",
+      "expected_checks": 7,
+      "turns": [
+        {
+          "phase": "generate",
+          "prompt": "请创建并交付两个独立的文本文件：{first}.txt 只包含 {content_a}；{second}.txt 只包含 {content_b}。不要合并文件。",
+          "action": {
+            "type": "deliver_text_artifacts",
+            "files": [
+              {
+                "filename": "{first}.txt",
+                "content": "{content_a}"
+              },
+              {
+                "filename": "{second}.txt",
+                "content": "{content_b}"
+              }
+            ]
+          }
+        },
+        {
+          "phase": "csv",
+          "prompt": "请再创建并交付 {first}-{second}.csv，使用 UTF-8 CSV。表头严格为 item,value；数据严格为两行，第一行 {first},{content_a}，第二行 {second},{content_b}。不要增加其他列或行。",
+          "action": {
+            "type": "deliver_csv_artifact",
+            "filename": "{first}-{second}.csv",
+            "fieldnames": [
+              "item",
+              "value"
+            ],
+            "rows": [
+              {
+                "item": "{first}",
+                "value": "{content_a}"
+              },
+              {
+                "item": "{second}",
+                "value": "{content_b}"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "id": "J6-017",
+  "workspace": "journey-6",
+  "executor": "api",
+  "source": {
+    "benchmark": "MOI product journey"
+  },
+  "assets": [],
+  "oracles": [],
+  "fixtures": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-58",
+    "source_scope": "existing_base_173",
+    "family": "legacy_api",
+    "source_executor": "api",
+    "source_case_sha256": "0045dbebdaaff71bc1862213552195762c2992d0985fa1e92f6e34b380bde810",
+    "local_paths_rebased": 0
+  }
+}

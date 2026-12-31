@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "J6-077",
+  "workspace": "journey-6",
+  "title": "Enron e04_reply_emails · easy",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "Enron Golden50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "e04_reply_emails",
+    "difficulty": "easy",
+    "database": "enron_eval"
+  },
+  "assets": [],
+  "oracles": [],
+  "enron": {
+    "question_id": "e04_reply_emails",
+    "question": "有多少封邮件是回复邮件？",
+    "difficulty": "easy",
+    "source_database": "enron_eval",
+    "database": "migration_b_enron_6db22006",
+    "golden_sql": "SELECT COUNT(DISTINCT `id`) AS reply_email_count\nFROM `enron_emailinfo`\nWHERE LOWER(TRIM(`subject`)) LIKE 're:%'",
+    "ordered": false
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `migration_b_enron_6db22006` 回答下面的 Enron NL2SQL 问题。\n问题：有多少封邮件是回复邮件？\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db migration_b_enron_6db22006 --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-186",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_enron",
+    "source_executor": "api",
+    "source_case_sha256": "fd9a57d980f7747fd14761e451131502eb20403f71c8b7a7387ce0d77a534f8e",
+    "local_paths_rebased": 0
+  }
+}

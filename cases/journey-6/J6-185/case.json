@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "id": "J6-185",
+  "workspace": "journey-6",
+  "title": "VRDU extraction 12",
+  "executor": "api",
+  "timeout_seconds": 900,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "VRDU Registration",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "path": "document-extracting/datasets/VRDU",
+    "stable_index": 12,
+    "case_id": "19750815_Moroccan National Tourist Office_Amendment_Amendment"
+  },
+  "assets": [],
+  "oracles": [],
+  "fixtures": [
+    {
+      "path": "source.pdf",
+      "sha256": "3b61694e53ee54e672623aef87c065f03fb1caf7bf45602ea73bef906f2250d0"
+    }
+  ],
+  "extraction": {
+    "dataset": "vrdu",
+    "source_case_id": "19750815_Moroccan National Tourist Office_Amendment_Amendment",
+    "stable_index": 12,
+    "fields": [
+      "file_date",
+      "foreign_principle_name",
+      "registrant_name",
+      "registration_num",
+      "signer_name",
+      "signer_title"
+    ],
+    "golden": {
+      "file_date": [
+        "day of\nAugust\n1975"
+      ],
+      "foreign_principle_name": [],
+      "registrant_name": [
+        "Moroccan National Tourist\nOffice"
+      ],
+      "registration_num": [
+        "1793"
+      ],
+      "signer_name": [],
+      "signer_title": []
+    },
+    "evaluator": "moi-benchmark v1.3 with robust-case v1.5 normalization",
+    "scoring_eligible": false
+  },
+  "sessions": [
+    {
+      "id": "extract",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "extract",
+          "prompt": "请从本消息附加的 Registration Form PDF `source.pdf` 中提取六个字段：file_date、foreign_principle_name、registrant_name、registration_num、signer_name、signer_title。\n必须在 MOI 真实远程沙箱中使用工具实际读取和解析附件；可使用 PDF 技能或沙箱内的 PDF/OCR 工具。不得只根据文件名猜测，不得使用外部答案。\n字段定位与取值规则：\n1. file_date：优先提取 EXECUTION/签署区的 Date of signature，或报告表的 Date of report；旧版 Amendment 没有上述栏位时，提取签署/宣誓区 Subscribed and sworn 的完整日期。只要签署、报告或宣誓日期完整可辨，就不得用 Received by NSD/FARA Registration Unit、收文章或文件名替代。只有文档没有完整可辨的签署、报告或宣誓日期时，才可使用文档内明确的收件/申报日期。OCR 缺日、月或年时必须先检查 PDF 图像，不得猜补。\n2. registrant_name：Short-Form Registration Statement 取第8项 primary registrant 的机构名称，不取第1项个人姓名；Amendment 和 Dissemination Report 取 Name of Registrant。registration_num 取对应 Registration No. 的编号值，去掉 No. 等字段标签，保留前导零。\n3. foreign_principle_name：Short-Form 取第10项完整回答，保留括号限定语以及多个 principal 的原有顺序和连接词。Amendment 还应检查第4、5项及附件说明；凡原文明确称为 foreign principal 或明确说明新增、续期、终止关系的 principal，均提取其名称。Dissemination Report 取第5项实际名称；只有 See attached list 而所供文档没有名单时填 null，不得猜测。不要混入 registrant、签署人、公证人、服务商或仅在历史服务描述中出现而未被标识为 principal 的主体。\n4. signer_name：只取 EXECUTION/Signature/Name and title 区域中明确可辨的打印姓名、电子签名姓名或手写签名姓名。删除 /s/、eSigned 等电子签名标记及无关 OCR 噪声，只保留姓名。不得用 Short-Form 第1项姓名、文件名或公证人姓名推断签署人；手写或 OCR 无法可靠辨认时填 null。\n5. signer_title：只取签署/报告区域中与 signer_name 同一签署栏明确给出的职务。不要从 Short-Form 第7项 Occupation 或第9项 connection with the primary registrant 推导，也不要取公证人、领事或其他见证人的职务。签署栏没有 title 时填 null。\n字段值保持文档原文，不把字段标签、括号栏名或 OCR 残片并入值。确实不存在或经视觉检查仍无法辨认的标量字段填 null，不要猜测。\n最终只输出一个 JSON 对象，严格包含上述六个键，不要 Markdown、代码围栏或解释。",
+          "attachments": [
+            "source.pdf"
+          ],
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "robustness_revision": {
+    "revision_id": "j2-moi-benchmark-extraction27-robust-v2-20261229",
+    "original_case_sha256": "54420e17b34f4897614d11ba15cb9fd7895f00e2780b5ea2414db9b3e48396c1",
+    "review": {
+      "status": "quarantined_needs_visual_review",
+      "classification": [
+        "incomplete_golden",
+        "needs_visual_review"
+      ],
+      "summary": "宣誓日期缺日号，签署区姓名与职务无法可靠辨认；隔离且不把收件日期直接当成签署日期。",
+      "golden_issue_fields": [
+        "file_date"
+      ],
+      "prompt_issue_fields": [
+        "file_date",
+        "signer_name",
+        "signer_title"
+      ],
+      "remaining_product_error_fields": [],
+      "visual_review_required": true,
+      "evidence": [
+        {
+          "source": "case-robustness-audit/source-text/J2-324.txt",
+          "lines": "7-10,57-65",
+          "quote": "Aug 15 10 39 AM '75；this day of August 1975；签署区仅有残片"
+        },
+        {
+          "source": "case-robustness-audit/rendered/J2-324/vision.txt",
+          "lines": "51-54",
+          "quote": "this f1 day of.；19 7 5，日号仍不可可靠辨认"
+        }
+      ]
+    },
+    "golden_changed_fields": [],
+    "prompt_changed": true,
+    "production_validation_required": true
+  },
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-324",
+    "source_scope": "existing_extraction_27",
+    "family": "document_extraction",
+    "source_executor": "api",
+    "source_case_sha256": "13c89251dbed59fb6a1720bd71d73a0404d46521088d35c6c864611294b2c689",
+    "local_paths_rebased": 0
+  }
+}

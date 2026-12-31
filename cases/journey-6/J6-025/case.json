@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "J6-025",
+  "workspace": "journey-6",
+  "title": "Spider mix50_002 · concert_singer · easy",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "source": {
+    "benchmark": "Spider Mix50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "mix50_002",
+    "difficulty": "easy",
+    "database": "concert_singer"
+  },
+  "assets": [],
+  "oracles": [],
+  "spidermix": {
+    "question_id": "mix50_002",
+    "question": "What is the name and country of origin of every singer who has a song with the word 'Hey' in its title?",
+    "difficulty": "easy",
+    "source_database": "concert_singer",
+    "database": "j2_migration_a_spider_concert",
+    "golden_sql": "SELECT name ,  country FROM singer WHERE song_name LIKE '%Hey%'",
+    "ordered": false
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `j2_migration_a_spider_concert` 回答下面的 NL2SQL 问题。\n问题：What is the name and country of origin of every singer who has a song with the word 'Hey' in its title?\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db j2_migration_a_spider_concert --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-134",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_spider",
+    "source_executor": "api",
+    "source_case_sha256": "0996da779df1928c0a095ec38285ed081ad048df529fdc225f37aac3c02b3080",
+    "local_paths_rebased": 0
+  }
+}

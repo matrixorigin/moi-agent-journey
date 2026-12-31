@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "J6-092",
+  "workspace": "journey-6",
+  "title": "Enron e19_top_xfrom · easy",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "Enron Golden50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "e19_top_xfrom",
+    "difficulty": "easy",
+    "database": "enron_eval"
+  },
+  "assets": [],
+  "oracles": [],
+  "enron": {
+    "question_id": "e19_top_xfrom",
+    "question": "当前邮件中最常见的10个非空X-From原始发件人显示值是什么？对xfrom去除首尾空格后分组，列出显示值和不同邮件ID数量，先按数量降序、再按显示值升序排列。",
+    "difficulty": "easy",
+    "source_database": "enron_eval",
+    "database": "migration_b_enron_6db22006",
+    "golden_sql": "SELECT TRIM(`xfrom`) AS xfrom, COUNT(DISTINCT `id`) AS email_count\nFROM `enron_emailinfo`\nWHERE `xfrom` IS NOT NULL AND TRIM(`xfrom`) <> ''\nGROUP BY TRIM(`xfrom`)\nORDER BY email_count DESC, xfrom ASC\nLIMIT 10",
+    "ordered": true,
+    "executor_revision": "executor-native-result-replay-v2",
+    "case_revision": "case-unchanged-v1"
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `migration_b_enron_6db22006` 回答下面的 Enron NL2SQL 问题。\n问题：当前邮件中最常见的10个非空X-From原始发件人显示值是什么？对xfrom去除首尾空格后分组，列出显示值和不同邮件ID数量，先按数量降序、再按显示值升序排列。\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db migration_b_enron_6db22006 --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-201",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_enron",
+    "source_executor": "api",
+    "source_case_sha256": "aa0879c78d31c0694ece81e70d02255bf4808cb1914471d7343e6b977924fcb9",
+    "local_paths_rebased": 0
+  }
+}

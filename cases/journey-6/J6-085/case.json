@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "J6-085",
+  "workspace": "journey-6",
+  "title": "Enron e12_2001_email_count · easy",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "Enron Golden50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "e12_2001_email_count",
+    "difficulty": "easy",
+    "database": "enron_eval"
+  },
+  "assets": [],
+  "oracles": [],
+  "enron": {
+    "question_id": "e12_2001_email_count",
+    "question": "原始Date邮件头显示年份为2001年的邮件共有多少封？按不同邮件ID计数。",
+    "difficulty": "easy",
+    "source_database": "enron_eval",
+    "database": "migration_b_enron_6db22006",
+    "golden_sql": "WITH parsed AS (\n  SELECT\n    `id`,\n    STR_TO_DATE(\n      REGEXP_SUBSTR(`date`, '^[A-Za-z]{3}, [0-9]{1,2} [A-Za-z]{3} [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2}'),\n      '%a, %e %b %Y %H:%i:%s'\n    ) AS parsed_datetime\n  FROM `enron_emailinfo`\n)\nSELECT COUNT(DISTINCT `id`) AS email_count\nFROM parsed\nWHERE YEAR(parsed_datetime) = 2001",
+    "ordered": false
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `migration_b_enron_6db22006` 回答下面的 Enron NL2SQL 问题。\n问题：原始Date邮件头显示年份为2001年的邮件共有多少封？按不同邮件ID计数。\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db migration_b_enron_6db22006 --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-194",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_enron",
+    "source_executor": "api",
+    "source_case_sha256": "2bc299e8e3b079376a958dc67ad153af99b1f9a1b13a0b4d8e366985b684d255",
+    "local_paths_rebased": 0
+  }
+}

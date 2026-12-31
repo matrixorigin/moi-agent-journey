@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "J6-108",
+  "workspace": "journey-6",
+  "title": "Enron m15_sender_with_most_recipients · medium",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "model": "kimi-k3.1-pro",
+  "source": {
+    "benchmark": "Enron Golden50",
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "question_id": "m15_sender_with_most_recipients",
+    "difficulty": "medium",
+    "database": "enron_eval"
+  },
+  "assets": [],
+  "oracles": [],
+  "enron": {
+    "question_id": "m15_sender_with_most_recipients",
+    "question": "哪个有效发件地址的邮件总共涉及最多不同收件地址？对发件地址和收件地址都去除首尾空格并转为小写；返回发件地址和不同收件地址数，按数量降序、发件地址升序排列后只取第1行。",
+    "difficulty": "medium",
+    "source_database": "enron_eval",
+    "database": "migration_c_enron_aa94705e",
+    "golden_sql": "SELECT LOWER(TRIM(i.`from`)) AS sender,\n       COUNT(DISTINCT LOWER(TRIM(t.`to`))) AS distinct_recipient_count\nFROM `enron_emailinfo` AS i\nJOIN `enron_emailto` AS t ON t.`id` = i.`id`\nWHERE i.`from` IS NOT NULL AND TRIM(i.`from`) <> ''\n  AND t.`to` IS NOT NULL AND TRIM(t.`to`) <> ''\nGROUP BY LOWER(TRIM(i.`from`))\nORDER BY distinct_recipient_count DESC, sender ASC\nLIMIT 1",
+    "ordered": true
+  },
+  "sessions": [
+    {
+      "id": "nl2sql",
+      "delivery_kind": "answer",
+      "turns": [
+        {
+          "phase": "query",
+          "prompt": "请使用当前 MOI 工作区中的数据库 `migration_c_enron_aa94705e` 回答下面的 Enron NL2SQL 问题。\n问题：哪个有效发件地址的邮件总共涉及最多不同收件地址？对发件地址和收件地址都去除首尾空格并转为小写；返回发件地址和不同收件地址数，按数量降序、发件地址升序排列后只取第1行。\n\n要求：先自行查看该数据库的表结构，生成一条 SELECT 或 WITH 查询，并在 MOI 远程沙箱中实际执行。执行时使用 `moi-cli -o sql run --db migration_c_enron_aa94705e --query <完整SQL>`，不要使用 --query-file。只能读取数据，不得创建、修改或删除任何数据库对象。最终回复给出实际执行的 SQL 和查询结果。",
+          "assertions": []
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-217",
+    "source_scope": "existing_base_173",
+    "family": "nl2sql_enron",
+    "source_executor": "api",
+    "source_case_sha256": "5d13fc35411fa5365e526421afcf4c254a38a32ba9fb8c109e3adb497c4e39c1",
+    "local_paths_rebased": 0
+  }
+}

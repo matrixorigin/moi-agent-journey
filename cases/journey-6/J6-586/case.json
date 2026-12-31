@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "J6-586",
+  "title": "Memoria duplicate-memory-handling · dmh-formal-036-independent-facts",
+  "task_family": "memoria",
+  "executor": "knowledge",
+  "source": {
+    "repository": "matrixorigin/moi-benchmark",
+    "commit": "490b76daeb9cf1aecc11a34d33112b9de800c013",
+    "dataset": "duplicate-memory-handling",
+    "case_id": "dmh-formal-036-independent-facts",
+    "case_sha256": "61fa6e9a742ef29b19b2e45dc63edef9f04f04e08e5e0ecd642a2c719a1e6805",
+    "dataset_path": "source/duplicate-memory-handling/duplicate-memory-handling-formal-v1.jsonl",
+    "dataset_sha256": "b30ae3ac6bbe02a792bafa497afa23bb31d310601e23db5795fb68c66fc39657",
+    "schema_path": "source/duplicate-memory-handling/duplicate-memory-handling-formal-v1.schema.json",
+    "schema_sha256": "13b647049c83949c79c702320fb457bb8372508132d94b0b32606ad0b06c449c",
+    "runner_path": "runner/run_duplicate_memory_handling_formal.py",
+    "runner_sha256": "b60c5ea5fe326f495e49b76e6880318dcc4650673c77af57382eb549769f7bf8"
+  },
+  "memoria": {
+    "suite": "duplicate-memory-handling-formal-v1",
+    "category": "coexistence_scope_isolation",
+    "subtype": "same_scope_independent_facts",
+    "tags": [
+      "coexistence",
+      "independent-facts"
+    ],
+    "operations_count": 5,
+    "assertions_count": 0
+  },
+  "acceptance": {
+    "contract": "original-formal-runner-v1",
+    "expected_result": "All source-defined operations and assertions must pass; product failures never rewrite the source expectations.",
+    "null_policy": "Missing execution evidence or unavailable scoring is NULL, never PASS."
+  },
+  "workspace": "journey-6",
+  "assets": [],
+  "oracles": [],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-725",
+    "source_scope": "prior_memoria_200",
+    "family": "knowledge_base_qa",
+    "source_executor": "memoria_feature",
+    "source_case_sha256": "3e54037e4aefe08c2d7e428321923dc14853ec33e1754303c1e120339597e504",
+    "local_paths_rebased": 0
+  }
+}

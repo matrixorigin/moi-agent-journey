@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "id": "J6-005",
+  "workspace": "journey-6",
+  "title": "创建绑定 DOCX Skill 的智能体并生成高质量文档",
+  "executor": "api",
+  "timeout_seconds": 600,
+  "source": {
+    "benchmark": "MOI product journey"
+  },
+  "assets": [],
+  "oracles": [],
+  "random_tokens": [
+    "agent_name",
+    "filename",
+    "content"
+  ],
+  "builder_names": [
+    "agent_name"
+  ],
+  "sessions": [
+    {
+      "id": "builder",
+      "delivery_kind": "agent",
+      "expected_checks": 8,
+      "turns": [
+        {
+          "phase": "propose",
+          "prompt": "请创建一个名为 {agent_name} 的智能体，专门生成 Word 文档，请明确绑定 docx 技能（moi.agent.momo.skill.docx）。先展示候选，暂时不要确认创建。",
+          "action": {
+            "type": "commit_builder_with_resource",
+            "agent_name": "{agent_name}",
+            "resource_kind": "skills",
+            "resource_id": "moi.agent.momo.skill.docx"
+          }
+        }
+      ]
+    },
+    {
+      "id": "docx_agent",
+      "agent_from": "builder",
+      "delivery_kind": "file",
+      "expected_checks": 7,
+      "turns": [
+        {
+          "phase": "generate",
+          "prompt": "请生成并交付名为 {filename}.docx 的项目发布简报。文档标题为“{content} 项目发布简报”，居中、加粗、字号至少 18 磅。正文按顺序包含三个 Heading 1 章节：“项目概况”“里程碑”“风险与下一步”，章节标题字号至少 14 磅。项目概况必须明确写出“项目编号 {content}”和“覆盖 Web 与移动端，不包含数据迁移。”。里程碑章节插入一张三行三列表格，表头为“阶段、日期、交付物”，两行数据依次为“开发完成、2027-01-10、功能测试版本”和“验收发布、2027-01-20、正式发布版本”，表头加粗。风险与下一步使用真正的项目符号列表，两项分别是“搜索服务配额不足时提前申请扩容。”和“1 月 15 日前完成验收反馈。”。正文使用至少 10.5 磅字体和至少 1.15 倍行距，表格文字至少 9 磅，页边距保持在 0.5～1.5 英寸之间。避免空段、超长段落和未替换占位符。",
+          "action": {
+            "type": "deliver_ooxml_with_skill",
+            "kind": "docx",
+            "skill_id": "moi.agent.momo.skill.docx",
+            "skill_path": "workspace",
+            "filename": "{filename}.docx",
+            "content": "{content}",
+            "quality": {
+              "title": "{content} 项目发布简报",
+              "project_fact": "项目编号 {content}",
+              "scope": "覆盖 Web 与移动端，不包含数据迁移。",
+              "sections": [
+                "项目概况",
+                "里程碑",
+                "风险与下一步"
+              ],
+              "milestones": [
+                [
+                  "阶段",
+                  "日期",
+                  "交付物"
+                ],
+                [
+                  "开发完成",
+                  "2027-01-10",
+                  "功能测试版本"
+                ],
+                [
+                  "验收发布",
+                  "2027-01-20",
+                  "正式发布版本"
+                ]
+              ],
+              "risks": [
+                "搜索服务配额不足时提前申请扩容。",
+                "1 月 15 日前完成验收反馈。"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "journey6": {
+    "schema_version": 1,
+    "source_case_id": "J2-18",
+    "source_scope": "existing_base_173",
+    "family": "legacy_api",
+    "source_executor": "api",
+    "source_case_sha256": "a23dc1c3d2b29ba6c60a003a8689db9ac3f46aaa609ed2b275f9133cf4b1a448",
+    "local_paths_rebased": 0
+  }
+}
